@@ -4,7 +4,7 @@ import 'package:zi_core/zi_core_io.dart';
 import '../../Config/Colors/app_colors.dart' show AppColors;
 import '../app_shell_io.dart';
 
-const _termsConditionsUrl = 'https://sites.google.com/view/islam101-/home';
+const _termsConditionsUrl = 'https://sites.google.com/view/islam101-/terms';
 
 class TermsConditionsPageView extends StatelessWidget {
   const TermsConditionsPageView({super.key});
