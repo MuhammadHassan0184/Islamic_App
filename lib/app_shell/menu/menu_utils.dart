@@ -142,7 +142,7 @@ final List<MenuModel> menuList = [
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
       url:
-          "https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US",
+          "https://play.google.com/store/apps/developer?id=MHassan",
     ),
   ),
   // Share App
@@ -181,7 +181,7 @@ final List<MenuModel> menuList = [
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
       url:
-          'https://play.google.com/store/apps/developer?id=samz+creation&hl=en&gl=US',
+          'https://play.google.com/store/apps/developer?id=MHassan',
     ),
   ),
 

@@ -114,19 +114,6 @@ class AboutPageView extends StatelessWidget {
                 isComingSoon: true,
               ),
             ziGap(24),
-            const ShellDivider(),
-            ziGap(24),
-            // ── Contact ───────────────────────────────────────────────
-            ShellSectionHeader(
-              label: ShellData.appContact.title,
-              icon: Icons.contact_support_outlined,
-            ),
-            const SizedBox(height: 6),
-            Text(ShellData.appContact.info, style: ZiTypoStyles.bodyMd),
-            ziGap(12),
-            if (ShellData.appContact.items != null)
-              ShellContactList(items: ShellData.appContact.items!),
-            ziGap(24),
             // ── Developer Credit ──────────────────────────────────────
             const ShellDeveloperCredit(),
             const SizedBox(height: 40),
