@@ -19,7 +19,7 @@ class NameAppView extends GetView<AppShellController> {
     TabItem(icon: Icons.menu_book_rounded, title: 'Quran'),
     TabItem(icon: Icons.access_time_filled_rounded, title: 'Namaz'),
     TabItem(icon: Icons.fingerprint_rounded, title: 'Tasbeeh'),
-    TabItem(icon: Icons.menu, title: 'Menu'),
+    // TabItem(icon: Icons.menu, title: 'Menu'),
   ];
 
   static final List<Widget> _pages = [
@@ -28,7 +28,7 @@ class NameAppView extends GetView<AppShellController> {
     const SizedBox.shrink(),
     NamazScreen(),
     const TasbeehScreen(),
-    MenuView(),
+    // MenuView(),
   ];
 
   @override
