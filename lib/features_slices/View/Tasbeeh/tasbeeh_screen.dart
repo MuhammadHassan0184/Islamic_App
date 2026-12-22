@@ -73,12 +73,12 @@ class TasbeehScreen extends StatelessWidget {
           Column(
             children: [
               // Top Header
-              _buildHeader(context),
+              // _buildHeader(context),
 
               // Scrollable Body
               Expanded(
                 child: SafeArea(
-                  top: false,
+                  top: true,
                   child: Align(
                     alignment: Alignment.topCenter,
                     child: ConstrainedBox(
