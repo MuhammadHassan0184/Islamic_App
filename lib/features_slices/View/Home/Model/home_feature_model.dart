@@ -54,6 +54,7 @@ class HomeFeatureModel {
   const HomeFeatureModel({required this.title, required this.image});
 
   static const List<HomeFeatureModel> popularFeatures = [
+    HomeFeatureModel(title: 'Dua', image: 'assets/Dua_Card.png'),
     HomeFeatureModel(title: 'Azkar', image: 'assets/Azkar_card.png'),
     HomeFeatureModel(title: 'Adaab', image: 'assets/Adaab_card.png'),
     HomeFeatureModel(

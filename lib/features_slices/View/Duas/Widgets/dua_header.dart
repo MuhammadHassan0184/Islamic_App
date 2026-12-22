@@ -23,30 +23,30 @@ class DuaHeader extends StatelessWidget {
                 vertical: 0.012,
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // if (Navigator.of(context).canPop())
-                  //   IconButton(
-                  //     tooltip: 'Back',
-                  //     onPressed: () => Navigator.of(context).maybePop(),
-                  //     icon: const Icon(
-                  //       Icons.arrow_back_rounded,
-                  //       color: AppColors.white,
-                  //     ),
-                  //   ),
-                  // Expanded(
-                  //   child: Text(
-                  //     'Dua',
-                  //     textAlign: TextAlign.center,
-                  //     style: TextStyle(
-                  //       color: AppColors.white,
-                  //       fontSize: context.scaledFont(18),
-                  //       fontWeight: FontWeight.w700,
-                  //     ),
-                  //   ),
-                  // ),
                   if (Navigator.of(context).canPop())
+                    IconButton(
+                      tooltip: 'Back',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                      icon: const Icon(
+                        Icons.arrow_back_rounded,
+                        color: AppColors.white,
+                      ),
+                    )
+                  else
                     SizedBox(width: context.widthPct(0.12)),
+                  Expanded(
+                    child: Text(
+                      'Dua',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.white,
+                        fontSize: context.scaledFont(18),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: context.widthPct(0.12)),
                 ],
               ),
             ),

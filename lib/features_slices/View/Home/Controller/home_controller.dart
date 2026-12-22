@@ -68,11 +68,12 @@ class HomeController extends GetxController {
   }
 
   void continueReading() {
-    Get.find<AppShellController>().selectTab(2);
+    Get.find<AppShellController>().selectTab(1);
   }
 
   void openFeature(String feature) {
     final route = switch (feature) {
+      'Dua' => AppRoutes.duas,
       'Azkar' => AppRoutes.azkar,
       'Adaab' => AppRoutes.adaab,
       'Asma-ul-Husna' => AppRoutes.asmaUlHusna,

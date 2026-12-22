@@ -99,7 +99,7 @@ class MenuView extends StatelessWidget {
             ),
             child: InkWell(
               onTap: () {
-                Get.find<AppShellController>().selectTab(2);
+                Get.find<AppShellController>().selectTab(1);
               },
               child: Container(
                 width: double.infinity,
