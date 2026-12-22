@@ -19,7 +19,8 @@ class QuranScreen extends StatefulWidget {
   State<QuranScreen> createState() => _QuranScreenState();
 }
 
-class _QuranScreenState extends State<QuranScreen> {
+class _QuranScreenState extends State<QuranScreen>
+    with WidgetsBindingObserver {
   static const List<_QuranPara> _paras = [
     _QuranPara(1, 'الم', '1nISt4dDH1As5kZPmikNG8ub9cPdo8iZJ'),
     _QuranPara(2, 'سيقول', '1pbTSfPoVzqovmphGExOdi84dBKsXF5MZ'),
@@ -61,6 +62,7 @@ class _QuranScreenState extends State<QuranScreen> {
   bool _isLoadingPage = false;
   bool _hasInternet = false;
   bool _hasPageError = false;
+  bool _resumeRequested = false;
 
   _QuranPara? get _lastReadPara {
     final savedUrl = QuranReadingProgress.lastReadUrl.value;
@@ -73,6 +75,7 @@ class _QuranScreenState extends State<QuranScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _webViewController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
@@ -85,13 +88,19 @@ class _QuranScreenState extends State<QuranScreen> {
               _hasPageError = false;
             });
           },
-          onPageFinished: (_) {
+          onPageFinished: (_) async {
             _loadTimeout?.cancel();
             if (!mounted) return;
             setState(() {
               _isLoadingPage = false;
               _hasPageError = false;
             });
+            final offset = QuranReadingProgress.lastReadScrollOffset.value;
+            if (offset > 0) {
+              await _webViewController.runJavaScript(
+                'window.scrollTo(0, $offset);',
+              );
+            }
           },
           onWebResourceError: (error) {
             if (error.isForMainFrame != false && mounted) {
@@ -101,10 +110,64 @@ class _QuranScreenState extends State<QuranScreen> {
         ),
       );
     QuranReadingProgress.load();
+    if (widget.isActive) _resumeLastRead();
+  }
+
+  @override
+  void didUpdateWidget(covariant QuranScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isActive && !oldWidget.isActive) {
+      _resumeLastRead();
+    } else if (!widget.isActive && oldWidget.isActive) {
+      _saveCurrentScrollOffset();
+    }
+  }
+
+  Future<void> _resumeLastRead() async {
+    if (_resumeRequested || _selectedPara != null) return;
+    _resumeRequested = true;
+    await QuranReadingProgress.load();
+    if (!mounted || !widget.isActive) {
+      _resumeRequested = false;
+      return;
+    }
+    final para = _lastReadPara;
+    if (para == null) return;
+    await _openPara(para);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      _saveCurrentScrollOffset();
+    }
+  }
+
+  Future<void> _saveCurrentScrollOffset() async {
+    if (_selectedPara == null || _loadedUrl != _selectedPara!.previewUrl) {
+      return;
+    }
+    try {
+      final result = await _webViewController.runJavaScriptReturningResult(
+        'window.scrollY || document.documentElement.scrollTop || 0',
+      );
+      final offset = result is num
+          ? result.toDouble()
+          : double.tryParse(result.toString());
+      if (offset != null) {
+        await QuranReadingProgress.saveScrollOffset(offset);
+      }
+    } catch (_) {
+      // The WebView may be closing while the app is leaving the reader.
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _saveCurrentScrollOffset();
     _loadTimeout?.cancel();
     super.dispose();
   }
@@ -124,6 +187,7 @@ class _QuranScreenState extends State<QuranScreen> {
 
   void _returnToParaList() {
     _loadTimeout?.cancel();
+    _resumeRequested = false;
     setState(() {
       _selectedPara = null;
       _isCheckingConnection = false;
