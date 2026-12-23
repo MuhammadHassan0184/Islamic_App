@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:islam786/Config/Colors/app_colors.dart';
 import 'package:islam786/Utils/mediaquery_extension.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Controller/tasbeeh_controller.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Widgets/tasbeeh_counter_display.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Widgets/tasbeeh_dhikr_sheet.dart';
 import 'package:zi_core/zi_core_io.dart' hide TextDirection;
-import 'Controller/tasbeeh_controller.dart';
-import 'Widgets/tasbeeh_counter_display.dart';
-import 'Widgets/tasbeeh_dhikr_sheet.dart';
 
 class TasbeehScreen extends StatelessWidget {
   const TasbeehScreen({super.key});

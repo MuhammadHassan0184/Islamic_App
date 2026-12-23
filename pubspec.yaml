@@ -48,6 +48,8 @@ dependencies:
   flutter_timezone: ^5.1.1
   webview_flutter: ^4.13.0
   connectivity_plus: ^6.1.4
+  audioplayers: ^6.7.1
+  lottie: ^3.7.0
 
 dev_dependencies:
   flutter_test:
@@ -79,7 +81,8 @@ flutter:
     - lib/app_shell/shell_utils/assets/svg/
     - assets/
     - assets/data/
-  #   - images/a_dot_ham.jpeg
+    - assets/Sounds/
+    - assets/animations/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

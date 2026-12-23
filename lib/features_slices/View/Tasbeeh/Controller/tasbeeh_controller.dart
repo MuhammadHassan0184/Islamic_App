@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -22,11 +24,15 @@ class TasbeehController extends GetxController {
   static const _keySound = 'tasbeeh_sound_enabled';
   static const _keyDhikrId = 'tasbeeh_selected_dhikr_id';
   static const _keyCustomDhikrs = 'tasbeeh_custom_dhikrs';
+  static const _winnerSoundAsset = 'Sounds/Winner.mp3';
 
   final RxInt currentCount = 0.obs;
   final RxInt targetCount = 33.obs;
   final RxInt roundCount = 0.obs;
   final RxInt totalCount = 0.obs;
+  final RxInt completedRoundEvent = 0.obs;
+  AudioPool? _winnerSoundPool;
+  Future<void>? _winnerSoundInitialization;
 
   final RxBool vibrationEnabled = true.obs;
   final RxBool soundEnabled = true.obs;
@@ -55,7 +61,26 @@ class TasbeehController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _winnerSoundInitialization = _initializeWinnerSound();
     _initialize();
+  }
+
+  Future<void> _initializeWinnerSound() async {
+    try {
+      final pool = await AudioPool.createFromAsset(
+        path: _winnerSoundAsset,
+        minPlayers: 1,
+        maxPlayers: 2,
+      );
+      if (isClosed) {
+        await pool.dispose();
+        return;
+      }
+      _winnerSoundPool = pool;
+    } catch (error, stackTrace) {
+      debugPrint('Unable to prepare Tasbeeh completion sound: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
   }
 
   Future<void> _initialize() async {
@@ -137,18 +162,25 @@ class TasbeehController extends GetxController {
   void increment() {
     currentCount.value++;
     totalCount.value++;
+    final completesRound =
+        targetCount.value > 0 && currentCount.value >= targetCount.value;
 
-    if (soundEnabled.value) {
+    if (soundEnabled.value && !completesRound) {
       SystemSound.play(SystemSoundType.click);
     }
 
-    if (vibrationEnabled.value) {
+    if (vibrationEnabled.value && !completesRound) {
       HapticFeedback.lightImpact();
     }
 
-    if (targetCount.value > 0 && currentCount.value >= targetCount.value) {
+    if (completesRound) {
       roundCount.value++;
       currentCount.value = 0;
+      completedRoundEvent.value++;
+
+      if (soundEnabled.value) {
+        unawaited(_playWinnerSound());
+      }
 
       if (vibrationEnabled.value) {
         HapticFeedback.vibrate();
@@ -160,6 +192,18 @@ class TasbeehController extends GetxController {
     }
 
     _saveState();
+  }
+
+  Future<void> _playWinnerSound() async {
+    try {
+      await _winnerSoundInitialization;
+      final pool = _winnerSoundPool;
+      if (pool == null || isClosed) return;
+      await pool.start();
+    } catch (error, stackTrace) {
+      debugPrint('Unable to play Tasbeeh completion sound: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
   }
 
   void decrement() {
@@ -237,5 +281,14 @@ class TasbeehController extends GetxController {
     customDhikrList.add(newDhikr);
     selectDhikr(newDhikr);
     _saveState();
+  }
+
+  @override
+  void onClose() {
+    final pool = _winnerSoundPool;
+    if (pool != null) {
+      unawaited(pool.dispose());
+    }
+    super.onClose();
   }
 }

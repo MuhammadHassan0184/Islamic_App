@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:islam786/Data/Models/zikr_model.dart';
@@ -12,15 +13,20 @@ class AzkarController extends GetxController {
 
   final AzkarRepository repository;
   static const _countKeyPrefix = 'azkar_count_';
+  static const _completionSoundAsset = 'Sounds/Winner.mp3';
 
   final RxList<ZikrModel> azkar = <ZikrModel>[].obs;
   final RxMap<String, int> counts = <String, int>{}.obs;
   final RxMap<String, int> targets = <String, int>{}.obs;
+  final RxInt completedGoalEvent = 0.obs;
+  final RxString completedGoalTitle = ''.obs;
   final RxString searchQuery = ''.obs;
   final RxString selectedCategory = ''.obs;
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
   final Map<String, Future<void>> _pendingWrites = {};
+  AudioPool? _completionSoundPool;
+  Future<void>? _completionSoundInitialization;
 
   List<String> get categories {
     final values =
@@ -52,7 +58,26 @@ class AzkarController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _completionSoundInitialization = _initializeCompletionSound();
     loadAzkar();
+  }
+
+  Future<void> _initializeCompletionSound() async {
+    try {
+      final pool = await AudioPool.createFromAsset(
+        path: _completionSoundAsset,
+        minPlayers: 1,
+        maxPlayers: 2,
+      );
+      if (isClosed) {
+        await pool.dispose();
+        return;
+      }
+      _completionSoundPool = pool;
+    } catch (error, stackTrace) {
+      debugPrint('Unable to prepare Azkar completion sound: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
   }
 
   Future<void> loadAzkar() async {
@@ -117,10 +142,28 @@ class AzkarController extends GetxController {
 
     final next = current + 1;
     counts[zikr.id] = next;
+    final completesGoal = next == target;
+    if (completesGoal) {
+      completedGoalTitle.value = zikr.title;
+      completedGoalEvent.value++;
+      unawaited(_playCompletionSound());
+    }
     await _queueCountSave(zikr.id);
 
-    if (next == target) {
+    if (completesGoal) {
       AppSnackbar.success('${zikr.title} target completed');
+    }
+  }
+
+  Future<void> _playCompletionSound() async {
+    try {
+      await _completionSoundInitialization;
+      final pool = _completionSoundPool;
+      if (pool == null || isClosed) return;
+      await pool.start();
+    } catch (error, stackTrace) {
+      debugPrint('Unable to play Azkar completion sound: $error');
+      debugPrintStack(stackTrace: stackTrace);
     }
   }
 
@@ -167,6 +210,15 @@ class AzkarController extends GetxController {
       debugPrintStack(stackTrace: stackTrace);
       AppSnackbar.warning('Counter progress could not be saved.');
     }
+  }
+
+  @override
+  void onClose() {
+    final pool = _completionSoundPool;
+    if (pool != null) {
+      unawaited(pool.dispose());
+    }
+    super.onClose();
   }
 
   void selectCategory(String category) {

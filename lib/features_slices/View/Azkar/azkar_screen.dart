@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:islam786/Config/Colors/app_colors.dart';
 import 'package:islam786/Utils/mediaquery_extension.dart';
 import 'package:islam786/features_slices/View/Azkar/Controller/azkar_controller.dart';
+import 'package:islam786/features_slices/View/Azkar/Widgets/azkar_celebration_overlay.dart';
 import 'package:islam786/features_slices/View/Azkar/Widgets/zikr_card.dart';
 import 'Widgets/azkar_responsive.dart';
 
@@ -76,6 +77,7 @@ class AzkarScreen extends GetView<AzkarController> {
                                   fontSize: azkarFontSize(context, 12),
                                 ),
                               ),
+                              AzkarCelebrationOverlay(controller: controller),
                             ],
                           ),
                         ],

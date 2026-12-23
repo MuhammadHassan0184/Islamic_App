@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:islam786/Config/Colors/app_colors.dart';
 import 'package:islam786/Utils/mediaquery_extension.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Controller/tasbeeh_controller.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Widgets/tasbeeh_celebration.dart';
 import 'package:islam786/features_slices/View/Tasbeeh/Widgets/tasbeeh_dhikr_sheet.dart';
+import 'package:lottie/lottie.dart';
 import 'package:zi_core/zi_core_io.dart';
-import '../Controller/tasbeeh_controller.dart';
 
 class TasbeehCounterDisplay extends StatefulWidget {
   final TasbeehController controller;
@@ -16,9 +20,14 @@ class TasbeehCounterDisplay extends StatefulWidget {
 }
 
 class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _animCtrl;
   late final Animation<double> _scaleAnimation;
+  late final AnimationController _celebrationController;
+  late final Worker _celebrationWorker;
+  LottieComposition? _celebrationComposition;
+  OverlayEntry? _celebrationEntry;
+  bool _celebrationPending = false;
   TasbeehController get controller => Get.find<TasbeehController>();
 
   @override
@@ -34,11 +43,82 @@ class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
       begin: 1.0,
       end: 0.94,
     ).animate(CurvedAnimation(parent: _animCtrl, curve: Curves.easeInOut));
+    _celebrationController = AnimationController(vsync: this)
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          _removeCelebration();
+        }
+      });
+    _celebrationWorker = ever(
+      widget.controller.completedRoundEvent,
+      (_) => _celebrateRound(),
+    );
+    unawaited(_loadCelebration());
+  }
+
+  Future<void> _loadCelebration() async {
+    try {
+      final composition = await AssetLottie(
+        'assets/animations/Celebrations_Begin.json',
+      ).load();
+      if (!mounted) return;
+
+      _celebrationComposition = composition;
+      _celebrationController.duration = composition.duration;
+      if (_celebrationPending) {
+        _showCelebration();
+      }
+    } catch (error, stackTrace) {
+      debugPrint('Unable to load Tasbeeh celebration animation: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  void _celebrateRound() {
+    if (_celebrationComposition == null) {
+      _celebrationPending = true;
+      return;
+    }
+
+    _showCelebration();
+  }
+
+  void _showCelebration() {
+    final composition = _celebrationComposition;
+    if (!mounted || composition == null) return;
+
+    _celebrationPending = false;
+    _removeCelebration();
+    final entry = OverlayEntry(
+      builder: (context) => Positioned.fill(
+        child: IgnorePointer(
+          child: TasbeehCelebration(
+            animation: _celebrationController,
+            composition: composition,
+          ),
+        ),
+      ),
+    );
+    _celebrationEntry = entry;
+    Overlay.of(context, rootOverlay: true).insert(entry);
+    _celebrationController.forward(from: 0);
+  }
+
+  void _removeCelebration() {
+    final entry = _celebrationEntry;
+    _celebrationEntry = null;
+    if (entry != null) {
+      entry.remove();
+      entry.dispose();
+    }
   }
 
   @override
   void dispose() {
+    _removeCelebration();
     _animCtrl.dispose();
+    _celebrationWorker.dispose();
+    _celebrationController.dispose();
     super.dispose();
   }
 

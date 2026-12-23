@@ -35,6 +35,29 @@ void main() {
     expect(reloadedController.countFor(zikr), 0);
   });
 
+  testWidgets(
+    'Azkar completion emits one celebration event for the finished goal',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final controller = AzkarController(AzkarRepository(AssetDataSource()));
+      await controller.loadAzkar();
+      final zikr = controller.azkar.first;
+
+      await tester.pumpWidget(const GetMaterialApp(home: SizedBox.shrink()));
+      await controller.setTarget(zikr, 2);
+      await controller.increment(zikr);
+      await controller.increment(zikr);
+      await controller.increment(zikr);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+
+      expect(controller.completedGoalEvent.value, 1);
+      expect(controller.completedGoalTitle.value, zikr.title);
+      expect(controller.countFor(zikr), 2);
+      addTearDown(Get.reset);
+    },
+  );
+
   testWidgets('Azkar screen opens the counter and applies a custom target', (
     tester,
   ) async {

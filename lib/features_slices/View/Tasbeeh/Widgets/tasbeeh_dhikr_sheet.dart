@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:islam786/Config/Colors/app_colors.dart';
 import 'package:islam786/Utils/mediaquery_extension.dart';
+import 'package:islam786/features_slices/View/Tasbeeh/Controller/tasbeeh_controller.dart';
 import 'package:zi_core/zi_core_io.dart' hide TextDirection;
-import '../Controller/tasbeeh_controller.dart';
 
 Future<void> showDhikrSelectionSheet(
   BuildContext context,
@@ -15,10 +15,9 @@ Future<void> showDhikrSelectionSheet(
     size: ZiFeedOverSize.auto,
     dismissOutside: true,
     title: 'Select Dhikr / Tasbeeh',
-    style: ZiFeedOverStyle.defaults(context).copyWith(
-      backgroundColor: AppColors.white,
-      radius: ZiRadius.xl,
-    ),
+    style: ZiFeedOverStyle.defaults(
+      context,
+    ).copyWith(backgroundColor: AppColors.white, radius: ZiRadius.xl),
     body: _DhikrSheetBody(controller: controller),
   );
 }
@@ -170,16 +169,13 @@ class _DhikrSheetBodyState extends State<_DhikrSheetBody> {
       final availableHeight = (screenHeight - bottomInset)
           .clamp(0.0, screenHeight)
           .toDouble();
-      final maxAvailableHeight = (bottomInset > 0
-              ? availableHeight * 0.9
-              : screenHeight * 0.72)
-          .clamp(0.0, screenHeight)
-          .toDouble();
+      final maxAvailableHeight =
+          (bottomInset > 0 ? availableHeight * 0.9 : screenHeight * 0.72)
+              .clamp(0.0, screenHeight)
+              .toDouble();
 
       return ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: maxAvailableHeight,
-        ),
+        constraints: BoxConstraints(maxHeight: maxAvailableHeight),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
