@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:islam786/features_slices/View/Namaz/Controller/namaz_controller.dart';
 import 'package:islam786/features_slices/View/Namaz/Model/prayer_time_model.dart';
 import 'package:islam786/features_slices/View/Namaz/Services/namaz_notification_service.dart';
+import 'package:islam786/features_slices/View/Namaz/Services/namaz_time_calculator.dart';
 import 'package:islam786/features_slices/View/Namaz/namaz_screen.dart';
 import 'package:islam786/features_slices/app_shell_binding.dart';
 import 'package:islam786/features_slices/name_app.dart';
@@ -41,6 +42,7 @@ void main() {
         enableTicker: false,
       );
       controller.onInit();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
       expect(controller.prayerTimes, hasLength(6));
       expect(
@@ -58,6 +60,7 @@ void main() {
         );
       }
 
+      await controller.setMadhab(NamazMadhab.shafi);
       await controller.setCalculationMethod(NamazCalculationPreset.ummAlQura);
       expect(
         controller.calculationMethod.value,
@@ -74,6 +77,37 @@ void main() {
       controller.onClose();
     },
   );
+
+  test('NamazController persists the selected prayer-time city', () async {
+    final controller = NamazController(
+      notificationService: NamazNotificationService(enabled: false),
+      enableTicker: false,
+    );
+    controller.onInit();
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    final karachi = NamazTimeCalculator.findCityById('karachi')!;
+    await controller.setCityPreset(karachi);
+
+    expect(controller.selectedCityId.value, 'karachi');
+    expect(controller.latitude.value, karachi.latitude);
+    expect(controller.longitude.value, karachi.longitude);
+    expect(controller.calculationMethod.value, karachi.defaultMethod);
+    expect(controller.madhab.value, karachi.defaultMadhab);
+    controller.onClose();
+
+    final reloaded = NamazController(
+      notificationService: NamazNotificationService(enabled: false),
+      enableTicker: false,
+    );
+    reloaded.onInit();
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(reloaded.selectedCityId.value, 'karachi');
+    expect(reloaded.latitude.value, karachi.latitude);
+    expect(reloaded.longitude.value, karachi.longitude);
+    reloaded.onClose();
+  });
 
   test('NamazController persists custom prayers, time overrides, and alarm settings', () async {
     final controller = NamazController(
@@ -157,8 +191,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Prayer Times'), findsOneWidget);
-    expect(find.text('Fajr'), findsOneWidget);
+    expect(find.text('Fajr'), findsWidgets);
     expect(find.text('Add Custom'), findsOneWidget);
+    controller.canScheduleExactAlarms.value = false;
+    await tester.pump();
+    expect(find.text('Exact Alarm Access Needed'), findsOneWidget);
+    controller.canScheduleExactAlarms.value = true;
+    await tester.pump();
 
     await tester.tap(find.text('Add Custom'));
     await tester.pumpAndSettle();
@@ -173,8 +212,17 @@ void main() {
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Tahajjud'), findsOneWidget);
+    expect(find.text('Tahajjud'), findsWidgets);
     expect(find.text('Custom'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Calculation Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Prayer-Time Location'), findsOneWidget);
+    await tester.tap(find.byType(DropdownButtonFormField<NamazCityPreset>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Karachi, Pakistan').last);
+    await tester.pumpAndSettle();
+    expect(controller.selectedCityId.value, 'karachi');
 
     // Allow GetSnackBar's 3-second timer to finish cleanly before test teardown.
     await tester.pump(const Duration(seconds: 4));

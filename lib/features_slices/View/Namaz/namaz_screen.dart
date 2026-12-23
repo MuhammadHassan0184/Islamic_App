@@ -104,8 +104,6 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                             SizedBox(height: context.heightPct(0.016)),
 
                             NamazWeekStrip(controller: controller),
-                            /*
-                            // Commented out: Exact Alarm Permission banner hidden (alarm system disabled, notifications used)
                             Obx(() {
                               if (controller.canScheduleExactAlarms.value) {
                                 return const SizedBox.shrink();
@@ -119,10 +117,16 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                                   vertical: 12,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.warning.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(ZiRadius.md),
+                                  color: AppColors.warning.withValues(
+                                    alpha: 0.12,
+                                  ),
+                                  borderRadius: BorderRadius.circular(
+                                    ZiRadius.md,
+                                  ),
                                   border: Border.all(
-                                    color: AppColors.warning.withValues(alpha: 0.35),
+                                    color: AppColors.warning.withValues(
+                                      alpha: 0.35,
+                                    ),
                                   ),
                                 ),
                                 child: Row(
@@ -135,10 +139,11 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                                     const SizedBox(width: 12),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'Alarms & Reminders Permission Needed',
+                                            'Exact Alarm Access Needed',
                                             style: TextStyle(
                                               fontSize: context
                                                   .scaledFont(13)
@@ -149,7 +154,7 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                                           ),
                                           const SizedBox(height: 3),
                                           Text(
-                                            'Required on Android 12+ for prayer alarms to wake your phone and ring on time when screen is off.',
+                                            'Android may delay prayer notifications while exact-alarm access is off. Allow access for more accurate delivery.',
                                             style: TextStyle(
                                               fontSize: context
                                                   .scaledFont(11)
@@ -163,7 +168,7 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                                     const SizedBox(width: 10),
                                     ZiButtonB(
                                       variant: ZiButtonVariantB.primary,
-                                      label: 'Allow',
+                                      label: 'Allow Access',
                                       style: ZiButtonStyleB(
                                         height: 34,
                                         backgroundColor: AppColors.warning,
@@ -172,16 +177,16 @@ class _NamazScreenState extends State<NamazScreen> with WidgetsBindingObserver {
                                           ZiRadius.sm,
                                         ),
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 14,
+                                          horizontal: 10,
                                         ),
                                       ),
-                                      action: controller.requestExactAlarmPermission,
+                                      action: controller
+                                          .requestExactAlarmPermission,
                                     ),
                                   ],
                                 ),
                               );
                             }),
-                            */
                             SizedBox(height: context.heightPct(0.024)),
 
                             // Section Header + Add Custom Timing Button

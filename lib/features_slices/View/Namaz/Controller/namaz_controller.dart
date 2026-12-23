@@ -23,6 +23,7 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   // SharedPreferences keys
   static const _keyMethod = 'namaz_calc_method';
   static const _keyMadhab = 'namaz_madhab';
+  static const _keyCity = 'namaz_city';
   static const _keyUse24Hour = 'namaz_use_24h';
   static const _keyAdhanEnabled = 'namaz_adhan_enabled';
   static const _keyAlarmMode = 'namaz_global_alarm_mode';
@@ -51,6 +52,7 @@ class NamazController extends GetxController with WidgetsBindingObserver {
 
   final RxDouble latitude = 31.5204.obs;
   final RxDouble longitude = 74.3587.obs;
+  final RxString selectedCityId = ''.obs;
   final Rx<NamazCalculationPreset> calculationMethod =
       NamazCalculationPreset.karachi.obs;
   final Rx<NamazMadhab> madhab = NamazMadhab.hanafi.obs;
@@ -71,6 +73,8 @@ class NamazController extends GetxController with WidgetsBindingObserver {
 
   Timer? _ticker;
   final Set<String> _triggeredForegroundKeys = {};
+  DateTime _lastObservedDate = DateTime.now();
+  Duration _lastObservedTimeZoneOffset = DateTime.now().timeZoneOffset;
 
   @override
   void onInit() {
@@ -95,23 +99,15 @@ class NamazController extends GetxController with WidgetsBindingObserver {
 
   void refreshCurrentTime() {
     final now = DateTime.now();
-    final previousDay = currentTime.value.day;
     currentTime.value = now;
-    if (now.day != previousDay) {
-      _triggeredForegroundKeys.clear();
-      if (weekOffset.value == 0) {
-        _prepareWeekDays(selectToday: true);
-      }
-      recalculatePrayerTimes();
-      _rescheduleNotifications();
-    }
+    _refreshPrayerScheduleIfDateOrZoneChanged(now);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       refreshCurrentTime();
-      checkExactAlarmPermission();
+      _refreshAlarmPermissionAndSchedule();
     }
   }
 
@@ -123,12 +119,20 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   }
 
   void _applyDefaultCity() {
-    final preset = NamazTimeCalculator.defaultCityForTimezone();
+    _applyCityPresetState(NamazTimeCalculator.defaultCityForTimezone());
+  }
+
+  void _applyCityPresetState(NamazCityPreset preset) {
+    selectedCityId.value = preset.id;
     latitude.value = preset.latitude;
     longitude.value = preset.longitude;
     calculationMethod.value = preset.defaultMethod;
     madhab.value = preset.defaultMadhab;
   }
+
+  NamazCityPreset get selectedCity =>
+      NamazTimeCalculator.findCityById(selectedCityId.value) ??
+      NamazTimeCalculator.defaultCityForTimezone();
 
   void _prepareWeekDays({bool selectToday = false}) {
     final baseDay = DateTime.now().add(Duration(days: weekOffset.value * 7));
@@ -153,21 +157,39 @@ class NamazController extends GetxController with WidgetsBindingObserver {
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       final now = DateTime.now();
-      final previousDay = currentTime.value.day;
       currentTime.value = now;
-
-      if (now.day != previousDay) {
-        _triggeredForegroundKeys.clear();
-        if (weekOffset.value == 0) {
-          _prepareWeekDays(selectToday: true);
-        }
-      recalculatePrayerTimes();
-        _rescheduleNotifications();
-      }
+      _refreshPrayerScheduleIfDateOrZoneChanged(now);
 
       // Commented out: Foreground alarm popup disabled, notifications used instead
       // _checkForegroundAlarmTrigger(now);
     });
+  }
+
+  void _refreshPrayerScheduleIfDateOrZoneChanged(DateTime now) {
+    final dateChanged =
+        now.year != _lastObservedDate.year ||
+        now.month != _lastObservedDate.month ||
+        now.day != _lastObservedDate.day;
+    final timeZoneChanged = now.timeZoneOffset != _lastObservedTimeZoneOffset;
+    _lastObservedDate = DateTime(now.year, now.month, now.day);
+    _lastObservedTimeZoneOffset = now.timeZoneOffset;
+
+    if (!dateChanged && !timeZoneChanged) return;
+
+    _triggeredForegroundKeys.clear();
+    if (dateChanged && weekOffset.value == 0) {
+      _prepareWeekDays(selectToday: true);
+    }
+    recalculatePrayerTimes();
+    _rescheduleNotifications();
+  }
+
+  Future<void> _refreshAlarmPermissionAndSchedule() async {
+    final hadExactAlarmPermission = canScheduleExactAlarms.value;
+    await checkExactAlarmPermission();
+    if (hadExactAlarmPermission != canScheduleExactAlarms.value) {
+      await _rescheduleNotifications();
+    }
   }
 
   /*
@@ -196,6 +218,12 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   Future<void> _restorePreferencesAndSync() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+
+      final savedCity = prefs.getString(_keyCity);
+      _applyCityPresetState(
+        NamazTimeCalculator.findCityById(savedCity) ??
+            NamazTimeCalculator.defaultCityForTimezone(),
+      );
 
       final savedMethod = prefs.getString(_keyMethod);
       if (savedMethod != null) {
@@ -310,6 +338,7 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   Future<void> _persistPreferences() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_keyCity, selectedCityId.value);
       await prefs.setString(_keyMethod, calculationMethod.value.name);
       await prefs.setString(_keyMadhab, madhab.value.name);
       await prefs.setBool(_keyUse24Hour, use24HourFormat.value);
@@ -761,6 +790,13 @@ class NamazController extends GetxController with WidgetsBindingObserver {
 
   Future<void> setCalculationMethod(NamazCalculationPreset method) async {
     calculationMethod.value = method;
+    recalculatePrayerTimes();
+    await _persistPreferences();
+    await _rescheduleNotifications();
+  }
+
+  Future<void> setCityPreset(NamazCityPreset preset) async {
+    _applyCityPresetState(preset);
     recalculatePrayerTimes();
     await _persistPreferences();
     await _rescheduleNotifications();

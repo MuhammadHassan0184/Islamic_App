@@ -37,6 +37,7 @@ class NamazNotificationService {
 
   bool _initialized = false;
   bool _timezonesInitialized = false;
+  String? _configuredTimeZoneName;
 
   static const String _alarmChannelId = 'namaz_alarm_v5';
   static const String _alarmChannelName = 'Namaz Alarms (Max Priority)';
@@ -116,9 +117,12 @@ class NamazNotificationService {
   }
 
   Future<void> _ensureTimezones() async {
-    if (_timezonesInitialized) return;
     try {
-      tz_data.initializeTimeZones();
+      if (!_timezonesInitialized) {
+        tz_data.initializeTimeZones();
+        _timezonesInitialized = true;
+      }
+
       try {
         final dynamic tzResult = await FlutterTimezone.getLocalTimezone();
         final String tzName = tzResult is String
@@ -126,17 +130,29 @@ class NamazNotificationService {
             : (tzResult.identifier?.toString() ??
                   tzResult.name?.toString() ??
                   tzResult.toString());
-        tz.setLocalLocation(tz.getLocation(tzName));
-      } catch (_) {
+        _setLocalLocation(tz.getLocation(tzName));
+        return;
+      } catch (error) {
         final localLocation = _resolveLocalLocation();
-        if (localLocation != null) {
-          tz.setLocalLocation(localLocation);
+        if (localLocation == null) {
+          debugPrint('Unable to resolve local timezone: $error');
+          throw StateError(
+            'Prayer notifications cannot be scheduled without a valid local timezone.',
+          );
         }
+        _setLocalLocation(localLocation);
       }
-      _timezonesInitialized = true;
     } catch (error) {
       debugPrint('Timezone setup error: $error');
+      rethrow;
     }
+  }
+
+  void _setLocalLocation(tz.Location location) {
+    if (_configuredTimeZoneName != location.name) {
+      tz.setLocalLocation(location);
+    }
+    _configuredTimeZoneName = location.name;
   }
 
   tz.Location? _resolveLocalLocation() {
@@ -212,7 +228,7 @@ class NamazNotificationService {
   }
 
   Future<bool> canScheduleExactAlarms() async {
-    if (!enabled || kIsWeb) return false;
+    if (!enabled || kIsWeb) return true;
     try {
       final androidPlugin = _plugin
           .resolvePlatformSpecificImplementation<
@@ -356,7 +372,6 @@ class NamazNotificationService {
               : leadLabel,
           scheduledDate: tzTrigger,
           details: _detailsForMode(prayer.alarmMode, vibrate: vibrate),
-          mode: prayer.alarmMode,
           canExact: canExact,
           payload: 'namaz:${prayer.id}:${prayer.name}',
         );
@@ -389,7 +404,6 @@ class NamazNotificationService {
       body: 'Snoozed for $minutes minutes — time to pray $prayerName',
       scheduledDate: tzTrigger,
       details: _detailsForMode(mode, vibrate: vibrate),
-      mode: mode,
       canExact: canExact,
       payload: 'namaz:snooze:$prayerName',
     );
@@ -416,7 +430,6 @@ class NamazNotificationService {
           'Prayer alarm test firing on time. Audio & wakeup working properly.',
       scheduledDate: tzTrigger,
       details: _detailsForMode(mode, vibrate: vibrate),
-      mode: mode,
       canExact: canExact,
       payload: 'namaz:test:Test',
     );
@@ -458,38 +471,35 @@ class NamazNotificationService {
     }
   }
 
-  /// Multi-tier robust scheduler ensuring an alarm is NEVER silently dropped:
-  /// 1. Primary: exactAllowWhileIdle (fires at the exact second even when asleep).
-  /// 2. Guaranteed fallback: inexactAllowWhileIdle (works on 100% of Android devices without permissions).
+  /// Uses exact delivery when permitted, otherwise falls back to inexact delivery.
   Future<bool> _scheduleWithFallback({
     required int id,
     required String title,
     required String body,
     required tz.TZDateTime scheduledDate,
     required NotificationDetails details,
-    required PrayerAlarmMode mode,
     required bool canExact,
     required String payload,
   }) async {
-    // Attempt 1: Always try exactAllowWhileIdle first
-    try {
-      await _plugin.zonedSchedule(
-        id: id,
-        title: title,
-        body: body,
-        scheduledDate: scheduledDate,
-        notificationDetails: details,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        payload: payload,
-      );
-      return true;
-    } catch (error) {
-      debugPrint(
-        'exactAllowWhileIdle failed for $title ($error); falling back to inexactAllowWhileIdle',
-      );
+    if (canExact) {
+      try {
+        await _plugin.zonedSchedule(
+          id: id,
+          title: title,
+          body: body,
+          scheduledDate: scheduledDate,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          payload: payload,
+        );
+        return true;
+      } catch (error) {
+        debugPrint(
+          'exactAllowWhileIdle failed for $title ($error); falling back to inexactAllowWhileIdle',
+        );
+      }
     }
 
-    // Attempt 2: Guaranteed fallback that never throws SecurityException
     try {
       await _plugin.zonedSchedule(
         id: id,

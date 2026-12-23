@@ -7,6 +7,7 @@ import 'package:zi_core/zi_core_io.dart';
 
 import '../Controller/namaz_controller.dart';
 import '../Model/prayer_time_model.dart';
+import '../Services/namaz_time_calculator.dart';
 
 Future<void> showAddOrEditPrayerSheet(
   BuildContext context,
@@ -613,11 +614,48 @@ class _CalculationSettingsSheetBody extends StatelessWidget {
       final selectedMethod = controller.calculationMethod.value;
       final selectedMadhab = controller.madhab.value;
       final use24h = controller.use24HourFormat.value;
+      final selectedCity = controller.selectedCity;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          Text(
+            'Prayer-Time Location',
+            style: ZiTypoStyles.titleSm.copyWith(color: AppColors.textPrimary),
+          ),
+          ziGap(8),
+          DropdownButtonFormField<NamazCityPreset>(
+            key: ValueKey(selectedCity.id),
+            initialValue: selectedCity,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
+            ),
+            items: NamazTimeCalculator.cityPresets
+                .map(
+                  (city) => DropdownMenuItem(
+                    value: city,
+                    child: Text(city.displayName),
+                  ),
+                )
+                .toList(),
+            onChanged: (city) async {
+              if (city != null) await controller.setCityPreset(city);
+            },
+          ),
+          ziGap(6),
+          Text(
+            'Times use these coordinates and your device time zone. GPS is not used; verify with your local mosque.',
+            style: ZiTypoStyles.caption.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          ziGap(14),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
@@ -768,8 +806,6 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
               ),
             ],
           ),
-          /*
-          // Commented out: Exact Alarms permission banner hidden (alarm system disabled)
           if (!controller.canScheduleExactAlarms.value) ...[
             ziGap(12),
             Container(
@@ -793,7 +829,7 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
                       ),
                       ziGap(8),
                       Text(
-                        'Exact Alarms Permission Required',
+                        'Allow More Reliable Prayer Alerts',
                         style: ZiTypoStyles.titleXsm.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.w700,
@@ -803,7 +839,7 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
                   ),
                   ziGap(6),
                   Text(
-                    'To ring on time when the screen is off and app is closed, allow Exact Alarms in system settings.',
+                    'Android may delay prayer notifications without exact-alarm access. You can allow it in system settings; regular notifications will still be scheduled.',
                     style: ZiTypoStyles.caption.copyWith(
                       color: AppColors.textSecondary,
                       fontSize: 11.5,
@@ -812,7 +848,7 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
                   ziGap(8),
                   ZiButtonB(
                     variant: ZiButtonVariantB.outline,
-                    label: 'Allow Exact Alarms',
+                    label: 'Allow Exact Alarm Access',
                     style: ZiButtonStyleB(
                       height: 34,
                       borderColor: AppColors.warning,
@@ -825,7 +861,6 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
               ),
             ),
           ],
-          */
           /*
           // Commented out: Alarm mode selector hidden, defaulting to standard notifications
           ziGap(16),

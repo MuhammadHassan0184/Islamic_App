@@ -123,7 +123,7 @@ abstract class ShellData {
     description: 'Upcoming Releases',
     items: [
       'Complete Holy Quran (30 Para list) with Quran pages loaded from an online source.',
-      'Namaz times calculated with the app’s default location preset, selected using the device time zone.',
+      'Namaz times use a selectable city preset; the initial suggestion is based on the device time zone.',
       'Local prayer notifications controlled by notification permission and device settings.',
       'Digital Tasbeeh counter with saved counts and daily Dhikr tools.',
       'Daily Duas and Azkar.',
@@ -142,8 +142,8 @@ abstract class ShellData {
         'By using Islam101, you agree to these terms. Please review them before using the application.',
     items: [
       'Islam101 is provided for personal religious use, reference, and daily worship.',
-      'Namaz times are calculated using an app-provided location preset selected by the device time zone. Verify timings with your local mosque when needed.',
-      'Prayer notifications require notification permission. Delivery can also depend on device settings.',
+      'Namaz times use the selected city preset and calculation settings. The initial city suggestion is based on the device time zone; verify timings with your local mosque.',
+      'Prayer notifications require notification permission. Exact delivery also requires Android exact-alarm access and can depend on device settings.',
       'Quran pages may require an internet connection because they are loaded from an online source.',
       'Bookmarks, reading progress, and Tasbeeh data may be stored locally on your device. Clearing app data or uninstalling the app can remove them.',
       'Features and calculation methods may be updated over time.',
@@ -156,7 +156,7 @@ abstract class ShellData {
     info:
         'Islam101 is designed to keep app preferences and reading progress on your device where supported. Some content requires an internet connection.',
     items: [
-      'Namaz does not request GPS location permission. Prayer times use an app-provided city preset selected according to the device time zone.',
+      'Namaz does not request GPS location permission. You select a city preset; the initial suggestion is based on the device time zone.',
       'Notification permission is used for local prayer reminders. Notification scheduling is handled on the device.',
       'Quran pages are loaded from an online source; the provider may receive a request when you open those pages.',
       'Reading progress, Tasbeeh counts, favorites, and preferences are stored locally where supported by the app.',
