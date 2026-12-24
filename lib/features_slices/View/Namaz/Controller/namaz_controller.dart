@@ -3,7 +3,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:islam786/Data/Models/dua_model.dart';
+import 'package:islam786/Data/Sources/asset_data_source.dart';
 import 'package:islam786/Widgets/app_snack_bar.dart';
+import 'package:islam786/Services/daily_content_schedule_builder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../Model/prayer_time_model.dart';
@@ -24,6 +27,8 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   static const _keyMethod = 'namaz_calc_method';
   static const _keyMadhab = 'namaz_madhab';
   static const _keyCity = 'namaz_city';
+  static const _keyDailyContentEnabled = 'daily_content_notifications_enabled';
+  static const _keyDailyContentSeed = 'daily_content_notifications_seed';
   static const _keyUse24Hour = 'namaz_use_24h';
   static const _keyAdhanEnabled = 'namaz_adhan_enabled';
   static const _keyAlarmMode = 'namaz_global_alarm_mode';
@@ -42,12 +47,14 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   final Rx<DateTime> currentTime = DateTime.now().obs;
 
   final RxBool adhanEnabled = true.obs;
+  final RxBool dailyContentNotificationsEnabled = true.obs;
   // Default alarm mode set to notification so alarm system is not used
   final Rx<PrayerAlarmMode> globalAlarmMode = PrayerAlarmMode.notification.obs;
   final RxInt defaultLeadMinutes = 0.obs;
   final RxBool vibrateEnabled = true.obs;
   final RxBool use24HourFormat = false.obs;
   final RxInt scheduledNotificationsCount = 0.obs;
+  final RxInt dailyContentScheduledCount = 0.obs;
   final RxBool canScheduleExactAlarms = true.obs;
 
   final RxDouble latitude = 31.5204.obs;
@@ -61,6 +68,8 @@ class NamazController extends GetxController with WidgetsBindingObserver {
   final RxList<PrayerTimeModel> todayPrayerTimes = <PrayerTimeModel>[].obs;
   final RxList<PrayerTimeModel> tomorrowPrayerTimes = <PrayerTimeModel>[].obs;
   final RxList<CustomPrayerConfig> customPrayers = <CustomPrayerConfig>[].obs;
+  List<DailyContentItem> _dailyContentItems = const [];
+  int _dailyContentSeed = 0;
 
   final RxMap<String, bool> _reminderOverrides = <String, bool>{}.obs;
   final RxMap<String, TimeOfDay> _customTimeOverrides =
@@ -235,6 +244,16 @@ class NamazController extends GetxController with WidgetsBindingObserver {
         madhab.value = NamazMadhab.fromName(savedMadhab);
       }
 
+      dailyContentNotificationsEnabled.value =
+          prefs.getBool(_keyDailyContentEnabled) ?? true;
+      final savedDailyContentSeed = prefs.getInt(_keyDailyContentSeed);
+      _dailyContentSeed =
+          savedDailyContentSeed ??
+          (DateTime.now().microsecondsSinceEpoch & 0x7fffffff);
+      if (savedDailyContentSeed == null) {
+        await prefs.setInt(_keyDailyContentSeed, _dailyContentSeed);
+      }
+
       use24HourFormat.value = prefs.getBool(_keyUse24Hour) ?? false;
       adhanEnabled.value = prefs.getBool(_keyAdhanEnabled) ?? true;
       globalAlarmMode.value = PrayerAlarmMode.fromName(
@@ -248,6 +267,7 @@ class NamazController extends GetxController with WidgetsBindingObserver {
       _decodeLeadOverrides(prefs.getString(_keyLeadOverrides));
       _decodeAlarmModeOverrides(prefs.getString(_keyAlarmModeOverrides));
       _decodeCustomPrayers(prefs.getString(_keyCustomPrayers));
+      await _loadDailyContentItems();
 
       recalculatePrayerTimes();
 
@@ -341,6 +361,11 @@ class NamazController extends GetxController with WidgetsBindingObserver {
       await prefs.setString(_keyCity, selectedCityId.value);
       await prefs.setString(_keyMethod, calculationMethod.value.name);
       await prefs.setString(_keyMadhab, madhab.value.name);
+      await prefs.setBool(
+        _keyDailyContentEnabled,
+        dailyContentNotificationsEnabled.value,
+      );
+      await prefs.setInt(_keyDailyContentSeed, _dailyContentSeed);
       await prefs.setBool(_keyUse24Hour, use24HourFormat.value);
       await prefs.setBool(_keyAdhanEnabled, adhanEnabled.value);
       await prefs.setString(_keyAlarmMode, globalAlarmMode.value.name);
@@ -410,6 +435,61 @@ class NamazController extends GetxController with WidgetsBindingObserver {
       vibrate: vibrateEnabled.value,
     );
     scheduledNotificationsCount.value = count;
+    final dailyContentCount = await _notificationService
+        .scheduleDailyContentReminders(
+          enabled: dailyContentNotificationsEnabled.value,
+          reminders: _buildDailyContentSchedule(),
+        );
+    dailyContentScheduledCount.value = dailyContentCount;
+  }
+
+  Future<void> _loadDailyContentItems() async {
+    try {
+      final dataSource = AssetDataSource();
+      final duas = await dataSource.loadJsonList('daily_duas.json');
+      final hadith = await dataSource.loadJsonList('daily_ahadees.json');
+      _dailyContentItems =
+          [
+            ...duas.map(
+              (json) => _dailyContentItem(json, DailyContentKind.dua),
+            ),
+            ...hadith.map(
+              (json) => _dailyContentItem(json, DailyContentKind.hadith),
+            ),
+          ].where((item) {
+            return item.id.isNotEmpty &&
+                item.arabic.isNotEmpty &&
+                item.urdu.isNotEmpty &&
+                item.reference.isNotEmpty;
+          }).toList();
+    } catch (error, stackTrace) {
+      _dailyContentItems = const [];
+      debugPrint('Failed to load daily Dua and Hadith content: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  DailyContentItem _dailyContentItem(
+    Map<String, dynamic> json,
+    DailyContentKind kind,
+  ) {
+    final content = DuaModel.fromJson(json);
+    return DailyContentItem(
+      id: content.id,
+      kind: kind,
+      title: content.title,
+      arabic: content.arabic,
+      urdu: content.urdu,
+      reference: content.reference,
+    );
+  }
+
+  List<DailyContentNotification> _buildDailyContentSchedule() {
+    return DailyContentScheduleBuilder.build(
+      now: DateTime.now(),
+      seed: _dailyContentSeed,
+      content: _dailyContentItems,
+    );
   }
 
   // Week navigation
@@ -730,6 +810,30 @@ class NamazController extends GetxController with WidgetsBindingObserver {
     vibrateEnabled.value = enabled;
     await _persistPreferences();
     await _rescheduleNotifications();
+  }
+
+  Future<void> setDailyContentNotificationsEnabled(bool enabled) async {
+    if (enabled == dailyContentNotificationsEnabled.value) return;
+    if (enabled) {
+      if (_dailyContentItems.isEmpty) {
+        _showWarning('Daily Dua and Hadith content is currently unavailable.');
+        return;
+      }
+      final granted = await _notificationService.requestPermissions();
+      if (!granted) {
+        _showWarning('Allow notifications to receive daily Dua and Hadith.');
+        return;
+      }
+    }
+
+    dailyContentNotificationsEnabled.value = enabled;
+    await _persistPreferences();
+    await _rescheduleNotifications();
+    _showInfo(
+      enabled
+          ? 'Daily Dua and Hadith reminders enabled'
+          : 'Daily Dua and Hadith reminders paused',
+    );
   }
 
   Future<void> testAlarmNotification() async {

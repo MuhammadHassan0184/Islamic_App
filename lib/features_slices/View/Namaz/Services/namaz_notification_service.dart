@@ -7,6 +7,7 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../Model/prayer_time_model.dart';
+import '../../../../Services/daily_content_schedule_builder.dart';
 
 @pragma('vm:entry-point')
 void namazNotificationTapBackground(NotificationResponse response) {
@@ -56,6 +57,11 @@ class NamazNotificationService {
 
   static const int _baseScheduleId = 4100;
   static const int _maxManagedIds = 250;
+  static const String _dailyContentChannelId = 'daily_content_v1';
+  static const String _dailyContentChannelName = 'Daily Islamic Reminders';
+  static const int _baseDailyContentId = 4500;
+  static const int _maxDailyContentIds =
+      DailyContentScheduleBuilder.daysToSchedule;
 
   Future<void> init({void Function(String? payload)? onNotificationTap}) async {
     if (!enabled || kIsWeb || _initialized) return;
@@ -225,6 +231,17 @@ class NamazNotificationService {
         enableVibration: false,
       ),
     );
+
+    await androidPlugin.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _dailyContentChannelId,
+        _dailyContentChannelName,
+        description: 'Daily Dua and Hadith reminders',
+        importance: Importance.defaultImportance,
+        playSound: true,
+        enableVibration: true,
+      ),
+    );
   }
 
   Future<bool> canScheduleExactAlarms() async {
@@ -383,6 +400,60 @@ class NamazNotificationService {
     }
 
     return scheduledCount;
+  }
+
+  Future<int> scheduleDailyContentReminders({
+    required bool enabled,
+    required List<DailyContentNotification> reminders,
+  }) async {
+    if (!this.enabled || kIsWeb) return 0;
+    await _ensureReady();
+    await _cancelDailyContentSchedules();
+    if (!enabled) return 0;
+
+    final canExact = await canScheduleExactAlarms();
+    final tzNow = tz.TZDateTime.now(tz.local);
+    var scheduledCount = 0;
+
+    for (final reminder in reminders) {
+      if (reminder.dayOffset < 0 || reminder.dayOffset >= _maxDailyContentIds) {
+        throw RangeError.range(
+          reminder.dayOffset,
+          0,
+          _maxDailyContentIds - 1,
+          'dayOffset',
+        );
+      }
+
+      final scheduledDate = _toTzDateTime(reminder.scheduledAt);
+      if (!scheduledDate.isAfter(tzNow.add(const Duration(seconds: 2)))) {
+        continue;
+      }
+
+      final success = await _scheduleWithFallback(
+        id: _baseDailyContentId + reminder.dayOffset,
+        title: reminder.title,
+        body: reminder.body,
+        scheduledDate: scheduledDate,
+        details: _dailyContentDetails(reminder.body),
+        canExact: canExact,
+        payload: reminder.payload,
+      );
+      if (success) scheduledCount++;
+    }
+
+    return scheduledCount;
+  }
+
+  Future<void> _cancelDailyContentSchedules() async {
+    if (!_initialized) return;
+    try {
+      for (var offset = 0; offset < _maxDailyContentIds; offset++) {
+        await _plugin.cancel(id: _baseDailyContentId + offset);
+      }
+    } catch (error) {
+      debugPrint('Failed to cancel daily content reminders: $error');
+    }
   }
 
   Future<void> scheduleSnooze({
@@ -620,5 +691,31 @@ class NamazNotificationService {
           ),
         );
     }
+  }
+
+  NotificationDetails _dailyContentDetails(String body) {
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        _dailyContentChannelId,
+        _dailyContentChannelName,
+        channelDescription: 'Daily Dua and Hadith reminders',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        category: AndroidNotificationCategory.reminder,
+        playSound: true,
+        enableVibration: true,
+        styleInformation: BigTextStyleInformation(body),
+      ),
+      iOS: const DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+      macOS: const DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    );
   }
 }

@@ -7,7 +7,6 @@ import 'package:islam786/features_slices/View/Namaz/namaz_screen.dart';
 import 'package:islam786/features_slices/View/Tasbeeh/tasbeeh_screen.dart';
 import 'package:zi_core/zi_core_io.dart';
 
-import '../app_shell/app_shell_io.dart';
 import 'app_shell_controller.dart';
 
 class NameAppView extends GetView<AppShellController> {

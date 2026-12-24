@@ -769,6 +769,9 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
       final lead = controller.defaultLeadMinutes.value;
       final vibrate = controller.vibrateEnabled.value;
       final scheduled = controller.scheduledNotificationsCount.value;
+      final dailyContentEnabled =
+          controller.dailyContentNotificationsEnabled.value;
+      final dailyContentScheduled = controller.dailyContentScheduledCount.value;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -799,6 +802,41 @@ class _AlarmSettingsSheetBody extends StatelessWidget {
                   enabled
                       ? '$scheduled upcoming prayer alerts scheduled for the next 7 days'
                       : 'All prayer notifications are currently paused',
+                  style: ZiTypoStyles.bodySm.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          ziGap(14),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.background,
+              borderRadius: BorderRadius.circular(ZiRadius.md),
+            ),
+            child: ZiSwitchTile(
+              label: 'Daily Dua and Hadith',
+              value: dailyContentEnabled,
+              onChanged: controller.setDailyContentNotificationsEnabled,
+            ),
+          ),
+          ziGap(8),
+          Row(
+            children: [
+              ZiStatusDot(
+                color: dailyContentEnabled
+                    ? AppColors.success
+                    : AppColors.textSecondary,
+                size: 9,
+              ),
+              ziGap(8),
+              Expanded(
+                child: Text(
+                  dailyContentEnabled
+                      ? '$dailyContentScheduled upcoming reminders scheduled: one Arabic and Urdu Dua or Hadith at a random time from 9 AM to 8 PM each day.'
+                      : 'Daily Dua and Hadith reminders are paused.',
                   style: ZiTypoStyles.bodySm.copyWith(
                     color: AppColors.textSecondary,
                   ),
