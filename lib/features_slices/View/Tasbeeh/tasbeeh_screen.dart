@@ -126,6 +126,7 @@ class TasbeehScreen extends StatelessWidget {
     );
   }
 
+  // ignore: unused_element
   Widget _buildHeader(BuildContext context) {
     final canGoBack = Navigator.of(context).canPop();
 
