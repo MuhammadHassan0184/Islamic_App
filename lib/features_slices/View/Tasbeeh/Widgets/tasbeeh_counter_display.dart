@@ -28,7 +28,7 @@ class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
   LottieComposition? _celebrationComposition;
   OverlayEntry? _celebrationEntry;
   bool _celebrationPending = false;
-  TasbeehController get controller => Get.find<TasbeehController>();
+  TasbeehController get controller => widget.controller;
 
   @override
   void initState() {
@@ -135,6 +135,137 @@ class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
     _animCtrl.reverse();
   }
 
+  void _showRoundsDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: AppColors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(28),
+          ),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    gradient: AppColors.softGreenGradient,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Icon(
+                    Icons.restart_alt_rounded,
+                    color: AppColors.primaryDark,
+                    size: 30,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Manage your rounds',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: context.scaledFont(19).clamp(17.0, 22.0),
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Reset your current count and completed rounds? Your lifetime total will be kept.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: context.scaledFont(13).clamp(12.0, 15.0),
+                    height: 1.45,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.cardBorder),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _RoundStat(
+                          label: 'Completed rounds',
+                          value: '${widget.controller.roundCount.value}',
+                        ),
+                      ),
+                      Container(
+                        width: 1,
+                        height: 34,
+                        color: AppColors.cardBorder,
+                      ),
+                      Expanded(
+                        child: _RoundStat(
+                          label: 'Current count',
+                          value: widget.controller.targetCount.value > 0
+                              ? '${widget.controller.currentCount.value} / ${widget.controller.targetCount.value}'
+                              : '${widget.controller.currentCount.value}',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.textSecondary,
+                          side: const BorderSide(color: AppColors.cardBorder),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        onPressed: () => Navigator.of(dialogContext).pop(),
+                        child: const Text('Keep going'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.error,
+                          foregroundColor: AppColors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        onPressed: () {
+                          Navigator.of(dialogContext).pop();
+                          widget.controller.resetAll();
+                        },
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: const Text('Reset all'),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final widthBound = context.widthPct(context.isMobile ? 0.64 : 0.42);
@@ -159,42 +290,62 @@ class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
             spacing: 12,
             runSpacing: 8,
             children: [
-              Container(
-                margin: const EdgeInsets.only(top: 3),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.white,
+              Tooltip(
+                message: 'Manage rounds',
+                child: Material(
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: AppColors.cardBorder),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.black.withValues(alpha: 0.03),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.repeat_rounded,
-                      color: AppColors.primary,
-                      size: 16,
-                    ),
-                    ziGap(6),
-                    Text(
-                      'Rounds: $rounds',
-                      style: TextStyle(
-                        fontSize: context.scaledFont(12).clamp(11.0, 14.0),
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primaryDark,
+                  child: InkWell(
+                    key: const ValueKey('tasbeeh_rounds_button'),
+                    borderRadius: BorderRadius.circular(30),
+                    onTap: () => _showRoundsDialog(context),
+                    child: Container(
+                      margin: const EdgeInsets.only(top: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: AppColors.cardBorder),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.black.withValues(alpha: 0.03),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.repeat_rounded,
+                            color: AppColors.primary,
+                            size: 16,
+                          ),
+                          ziGap(6),
+                          Text(
+                            'Rounds: $rounds',
+                            style: TextStyle(
+                              fontSize: context
+                                  .scaledFont(12)
+                                  .clamp(11.0, 14.0),
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primaryDark,
+                            ),
+                          ),
+                          ziGap(4),
+                          const Icon(
+                            Icons.expand_more_rounded,
+                            color: AppColors.textSecondary,
+                            size: 16,
+                          ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
               TextButton.icon(
@@ -382,5 +533,42 @@ class _TasbeehCounterDisplayState extends State<TasbeehCounterDisplay>
         ],
       );
     });
+  }
+}
+
+class _RoundStat extends StatelessWidget {
+  const _RoundStat({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: AppColors.primaryDark,
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
   }
 }
