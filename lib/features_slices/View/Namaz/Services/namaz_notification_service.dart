@@ -45,7 +45,7 @@ class NamazNotificationService {
   static const String _alarmChannelDesc =
       'High-priority prayer alarms with sound, vibration, and lock screen alerts';
 
-  static const String _reminderChannelId = 'namaz_reminder_v5';
+  static const String _reminderChannelId = 'namaz_reminder_v6';
   static const String _reminderChannelName = 'Namaz Reminders';
   static const String _reminderChannelDesc =
       'Standard banners and chimes for daily prayer times';
@@ -215,6 +215,7 @@ class NamazNotificationService {
         description: _reminderChannelDesc,
         importance: Importance.high,
         playSound: true,
+        sound: const RawResourceAndroidNotificationSound('namaz_prayer_chime'),
         enableVibration: true,
         enableLights: true,
         ledColor: const Color(0xFF2F6F1F),
@@ -647,6 +648,9 @@ class NamazNotificationService {
             priority: Priority.high,
             category: AndroidNotificationCategory.reminder,
             playSound: true,
+            sound: const RawResourceAndroidNotificationSound(
+              'namaz_prayer_chime',
+            ),
             enableVibration: vibrate,
             vibrationPattern: vibrationPattern,
             visibility: NotificationVisibility.public,
