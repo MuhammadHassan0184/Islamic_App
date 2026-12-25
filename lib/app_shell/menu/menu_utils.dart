@@ -63,20 +63,12 @@ final List<MenuModel> menuList = [
   //   ),
   // ),
 
-  // // Contact Us
-  // MenuModel(
-  //   prefix: Icons.settings_outlined,
-  //   label: 'Contact Us',
-  //   group: MenuGroup.userAccount,
-  //   action: ZiTapAction(type: ZiTapActionType.openPage, page: ContactUsView()),
-  // ),
-  // // Contact Us on whatsapp
-  // MenuModel(
-  //   prefix: Icons.forum_outlined,
-  //   label: 'Contact Us',
-  //   group: MenuGroup.userAccount,
-  //   action: ZiTapAction(type: ZiTapActionType.openPage, page: ContactUsView()),
-  // ),
+  MenuModel(
+    prefix: Icons.contact_support_outlined,
+    label: 'Contact Us',
+    group: MenuGroup.support,
+    action: ZiTapAction(type: ZiTapActionType.openPage, page: ContactUsView()),
+  ),
   // // Report a Bug
   // MenuModel(
   //   prefix: Icons.bug_report_outlined,
