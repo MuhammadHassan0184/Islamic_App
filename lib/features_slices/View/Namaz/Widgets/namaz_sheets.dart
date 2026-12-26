@@ -227,6 +227,8 @@ class _CustomPrayerSheetBodyState extends State<_CustomPrayerSheetBody> {
   late bool _reminderEnabled;
   late int _leadMinutes;
   late PrayerAlarmMode _alarmMode;
+  bool _isSaving = false;
+  bool _isResetting = false;
 
   bool get _isEditing => widget.existingPrayer != null;
   bool get _isDefaultPrayer =>
@@ -282,17 +284,24 @@ class _CustomPrayerSheetBodyState extends State<_CustomPrayerSheetBody> {
   }
 
   Future<void> _save() async {
+    if (_isSaving || _isResetting) return;
+
     if (_isEditing) {
-      await widget.controller.updatePrayerTiming(
-        widget.existingPrayer!,
-        name: _isDefaultPrayer ? null : _nameController.text,
-        time: _selectedTime,
-        note: _noteController.text,
-        reminderEnabled: _reminderEnabled,
-        leadMinutes: _leadMinutes,
-        alarmMode: _alarmMode,
-      );
-      if (mounted) Navigator.of(context).pop();
+      setState(() => _isSaving = true);
+      try {
+        await widget.controller.updatePrayerTiming(
+          widget.existingPrayer!,
+          name: _isDefaultPrayer ? null : _nameController.text,
+          time: _selectedTime,
+          note: _noteController.text,
+          reminderEnabled: _reminderEnabled,
+          leadMinutes: _leadMinutes,
+          alarmMode: _alarmMode,
+        );
+        if (mounted) Navigator.of(context).pop();
+      } finally {
+        if (mounted) setState(() => _isSaving = false);
+      }
       return;
     }
 
@@ -310,6 +319,18 @@ class _CustomPrayerSheetBodyState extends State<_CustomPrayerSheetBody> {
       alarmMode: _alarmMode,
     );
     if (mounted) Navigator.of(context).pop();
+  }
+
+  Future<void> _resetToAuto() async {
+    if (_isSaving || _isResetting) return;
+
+    setState(() => _isResetting = true);
+    try {
+      await widget.controller.resetPrayerToAuto(widget.existingPrayer!);
+      if (mounted) Navigator.of(context).pop();
+    } finally {
+      if (mounted) setState(() => _isResetting = false);
+    }
   }
 
   @override
@@ -549,17 +570,14 @@ class _CustomPrayerSheetBodyState extends State<_CustomPrayerSheetBody> {
                 child: ZiButtonB(
                   variant: ZiButtonVariantB.outline,
                   label: 'Reset Auto',
+                  loading: _isResetting,
+                  disabled: _isSaving,
                   style: ZiButtonStyleB(
                     borderColor: AppColors.primary,
                     foregroundColor: AppColors.primary,
                     borderRadius: BorderRadius.circular(ZiRadius.md),
                   ),
-                  action: () async {
-                    await widget.controller.resetPrayerToAuto(
-                      widget.existingPrayer!,
-                    );
-                    if (context.mounted) Navigator.of(context).pop();
-                  },
+                  action: _resetToAuto,
                 ),
               ),
               ziGap(10),
@@ -588,6 +606,8 @@ class _CustomPrayerSheetBodyState extends State<_CustomPrayerSheetBody> {
               child: ZiButtonB(
                 variant: ZiButtonVariantB.primary,
                 label: _isEditing ? 'Save Changes' : 'Add Namaz Timing',
+                loading: _isSaving,
+                disabled: _isResetting,
                 style: ZiButtonStyleB(
                   backgroundColor: AppColors.primary,
                   foregroundColor: AppColors.white,
