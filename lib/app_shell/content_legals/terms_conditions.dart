@@ -13,7 +13,7 @@ class TermsConditionsPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ZiScaffoldB(
       backgroundColor: ZiColors.background,
-      appBar: ZiAppBarB(title: ShellData.appTermsConditions.title),
+      appBar: ZiAppBarB(title: ShellData.appTermsConditions.title, centerTitle: true,),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

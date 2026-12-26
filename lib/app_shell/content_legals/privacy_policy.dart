@@ -10,7 +10,7 @@ class PrivacyPolicyPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ZiScaffoldB(
       backgroundColor: ZiColors.background,
-      appBar: ZiAppBarB(title: ShellData.appPrivacyPolicy.title),
+      appBar: ZiAppBarB(title: ShellData.appPrivacyPolicy.title, centerTitle: true,),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
