@@ -80,7 +80,6 @@
       }
     ]
   },
-  
   {
     "id": "zikr_allahu_akbar",
     "category": "tasbeeh_preset",
@@ -135,7 +134,7 @@
       }
     ]
   },
-{
+  {
     "id": "zikr_durood_shareef",
     "category": "tasbeeh_preset",
     "title": "Durood Shareef",
@@ -162,7 +161,7 @@
       }
     ]
   },
-    {
+  {
     "id": "zikr_la_hawla_wa_la_quwwata",
     "category": "tasbeeh_preset",
     "title": "La hawla wa la quwwata illa billah",
@@ -539,6 +538,280 @@
         "detail": "Apne aamal, rizq aur zindagi mein rahmat aur barkat ke husool ki niyyat rakhein."
       }
     ]
+  },
+  {
+    "id": "zikr_subhanallahi_wa_bihamdihi_subhanallahil_adheem",
+    "category": "tasbeeh_preset",
+    "title": "SubhanAllahi wa bihamdihi, SubhanAllahil Adheem",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
+    "urdu": "اللہ پاک ہے اپنی حمد کے ساتھ، اللہ پاک ہے جو نہایت عظمت والا ہے۔",
+    "english": "Glory be to Allah and praise is to Him; Glory be to Allah, the Supreme.",
+    "reference": "Sahih al-Bukhari & Sahih Muslim",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_bismillah",
+    "category": "tasbeeh_preset",
+    "title": "Bismillah",
+    "arabic": "بِسْمِ اللَّهِ",
+    "urdu": "اللہ کے نام کے ساتھ (شروع کرتا ہوں)۔",
+    "english": "In the name of Allah.",
+    "reference": "Surah Al-Fatihah 1:1",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_bismillahir_rahmanir_rahim",
+    "category": "tasbeeh_preset",
+    "title": "Bismillahir Rahmanir Rahim",
+    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "urdu": "اللہ کے نام کے ساتھ جو بے حد رحم کرنے والا اور نہایت مہربان ہے۔",
+    "english": "In the name of Allah, the Most Gracious, the Most Merciful.",
+    "reference": "Surah Al-Fatihah 1:1",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_astaghfirullah_wa_atubu_ilayh",
+    "category": "tasbeeh_preset",
+    "title": "Astaghfirullah wa atubu ilayh",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+    "urdu": "میں اللہ سے مغفرت مانگتا ہوں اور اسی کی طرف رجوع کرتا ہوں۔",
+    "english": "I seek forgiveness from Allah and turn to Him in repentance.",
+    "reference": "Sahih al-Bukhari 6307",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_astaghfirullah_rabbī_wa_atubu_ilayh",
+    "category": "tasbeeh_preset",
+    "title": "Astaghfirullah Rabbi wa atubu ilayh",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ رَبِّي وَأَتُوبُ إِلَيْهِ",
+    "urdu": "میں اللہ سے مغفرت مانگتا ہوں جو میرا رب ہے اور اسی کی طرف رجوع کرتا ہوں۔",
+    "english": "I seek forgiveness from Allah, my Lord, and turn to Him in repentance.",
+    "reference": "Sunan Abi Dawud 1517",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_la_ilaha_illallahu_wahdahu_la_sharika_lah",
+    "category": "tasbeeh_preset",
+    "title": "La ilaha illallahu wahdahu la sharika lah",
+    "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+    "urdu": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔",
+    "english": "There is no deity except Allah, alone, without any partner.",
+    "reference": "Sahih al-Bukhari 3293",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_la_ilaha_illallahu_wahdahu_lahul_mulku",
+    "category": "tasbeeh_preset",
+    "title": "La ilaha illallahu wahdahu la sharika lah, lahul mulku wa lahul hamdu",
+    "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    "urdu": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کے لیے بادشاہی ہے اور اسی کے لیے تعریف ہے، اور وہ ہر چیز پر قادر ہے۔",
+    "english": "There is no deity except Allah, alone, without partner. His is the dominion and His is the praise, and He is over all things competent.",
+    "reference": "Sahih al-Bukhari 3293 & Sahih Muslim 2691",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_subhanallahi_walhamdulillahi_wa_la_ilaha_illallahu_wallahu_akbar",
+    "category": "tasbeeh_preset",
+    "title": "SubhanAllah, walhamdulillah, wa la ilaha illallah, wallahu Akbar",
+    "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+    "urdu": "اللہ پاک ہے، تمام تعریفیں اللہ کے لیے ہیں، اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے۔",
+    "english": "Glory be to Allah, praise be to Allah, there is no deity except Allah, and Allah is the Greatest.",
+    "reference": "Sahih Muslim 2137",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_subhanallahi_adada_khalqihi",
+    "category": "tasbeeh_preset",
+    "title": "SubhanAllahi wa bihamdihi adada khalqihi",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+    "urdu": "اللہ پاک ہے اپنی حمد کے ساتھ، اس کی مخلوق کی گنتی کے برابر، اس کی رضا کے مطابق، اس کے عرش کے وزن کے برابر اور اس کے کلمات کی سیاہی کے برابر۔",
+    "english": "Glory be to Allah and praise is to Him, as many times as the number of His creation, as pleases Him, as the weight of His Throne, and as the ink of His words.",
+    "reference": "Sahih Muslim 2726",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_subhanallahi_walhamdulillah",
+    "category": "tasbeeh_preset",
+    "title": "SubhanAllahi walhamdulillah",
+    "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ",
+    "urdu": "اللہ پاک ہے اور تمام تعریفیں اللہ کے لیے ہیں۔",
+    "english": "Glory be to Allah and all praise is for Allah.",
+    "reference": "Sahih Muslim 2694",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_allahumma_salli_ala_muhammad",
+    "category": "tasbeeh_preset",
+    "title": "Allahumma salli ala Muhammad",
+    "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
+    "urdu": "اے اللہ! محمد ﷺ پر رحمت نازل فرما۔",
+    "english": "O Allah, send blessings upon Muhammad.",
+    "reference": "Sahih al-Bukhari 3370",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_allahumma_salli_ala_muhammadin_wa_ala_aali_muhammad",
+    "category": "tasbeeh_preset",
+    "title": "Allahumma salli ala Muhammadin wa ala aali Muhammad",
+    "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+    "urdu": "اے اللہ! محمد ﷺ پر اور ان کی آل پر رحمت نازل فرما۔",
+    "english": "O Allah, send blessings upon Muhammad and upon the family of Muhammad.",
+    "reference": "Sahih al-Bukhari 3370",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_sallallahu_alayhi_wa_sallam",
+    "category": "tasbeeh_preset",
+    "title": "Sallallahu alayhi wa sallam",
+    "arabic": "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+    "urdu": "اللہ ان پر رحمت اور سلامتی نازل فرمائے۔",
+    "english": "May Allah send blessings and peace upon him.",
+    "reference": "Surah Al-Ahzab 33:56",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_hasbunallahu_wa_ni'mal_wakil_2",
+    "category": "tasbeeh_preset",
+    "title": "HasbunAllahu wa ni'mal Wakil (Tawakkul)",
+    "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    "urdu": "ہمارے لیے اللہ کافی ہے اور وہ بہترین کارساز ہے۔",
+    "english": "Allah is sufficient for us, and He is the best Disposer of affairs.",
+    "reference": "Surah Aal-Imran 3:173",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_rabbana_atina_fid_dunya_hasanah",
+    "category": "tasbeeh_preset",
+    "title": "Rabbana atina fid-dunya hasanah",
+    "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "urdu": "اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما، اور ہمیں آگ کے عذاب سے بچا۔",
+    "english": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+    "reference": "Surah Al-Baqarah 2:201",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_rabbana_la_tuzigh_qulubana",
+    "category": "tasbeeh_preset",
+    "title": "Rabbana la tuzigh qulubana",
+    "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+    "urdu": "اے ہمارے رب! ہمارے دلوں کو ہدایت دینے کے بعد ٹیڑھا نہ کر، اور ہمیں اپنے پاس سے رحمت عطا فرما، بے شک تو ہی بہت عطا کرنے والا ہے۔",
+    "english": "Our Lord, let not our hearts deviate after You have guided us, and grant us mercy from Yourself. Indeed, You are the Bestower.",
+    "reference": "Surah Aal-Imran 3:8",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_rabbi_zidni_ilma",
+    "category": "tasbeeh_preset",
+    "title": "Rabbi zidni ilma",
+    "arabic": "رَّبِّ زِدْنِي عِلْمًا",
+    "urdu": "اے میرے رب! میرے علم میں اضافہ فرما۔",
+    "english": "My Lord, increase me in knowledge.",
+    "reference": "Surah Taha 20:114",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_rabbi_ishrah_li_sadri",
+    "category": "tasbeeh_preset",
+    "title": "Rabbi ishrah li sadri",
+    "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    "urdu": "اے میرے رب! میرے سینے کو کھول دے اور میرے کام کو آسان کر دے۔",
+    "english": "My Lord, expand for me my chest and ease for me my task.",
+    "reference": "Surah Taha 20:25-26",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_la_hawla_wa_la_quwwata_illa_billahil_aliyyil_adheem",
+    "category": "tasbeeh_preset",
+    "title": "La hawla wa la quwwata illa billahil Aliyyil Adheem",
+    "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+    "urdu": "نیکی کرنے اور گناہ سے بچنے کی طاقت و قوت اللہ ہی کی مدد سے ہے جو بلند و عظیم ہے۔",
+    "english": "There is no power and no strength except through Allah, the Most High, the Most Great.",
+    "reference": "Sahih al-Bukhari & Sahih Muslim",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_ghaffar",
+    "category": "tasbeeh_preset",
+    "title": "Ya Ghaffar",
+    "arabic": "يَا غَفَّارُ",
+    "urdu": "اے بار بار گناہوں کو بخشنے والے۔",
+    "english": "O Perpetual Forgiver.",
+    "reference": "Surah Taha 20:82",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_ghafur",
+    "category": "tasbeeh_preset",
+    "title": "Ya Ghafur",
+    "arabic": "يَا غَفُورُ",
+    "urdu": "اے بہت بخشنے والے۔",
+    "english": "O All-Forgiving.",
+    "reference": "Surah Al-Baqarah 2:173",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_wadud",
+    "category": "tasbeeh_preset",
+    "title": "Ya Wadud",
+    "arabic": "يَا وَدُودُ",
+    "urdu": "اے بہت محبت کرنے والے۔",
+    "english": "O Most Loving.",
+    "reference": "Surah Hud 11:90",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_latif",
+    "category": "tasbeeh_preset",
+    "title": "Ya Latif",
+    "arabic": "يَا لَطِيفُ",
+    "urdu": "اے نہایت مہربان اور باریک بین۔",
+    "english": "O Subtly Kind and All-Aware.",
+    "reference": "Surah Al-An'am 6:103",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_hafiz",
+    "category": "tasbeeh_preset",
+    "title": "Ya Hafiz",
+    "arabic": "يَا حَفِيظُ",
+    "urdu": "اے سب کا نگہبان اور محافظ۔",
+    "english": "O Preserver and Protector.",
+    "reference": "Surah Hud 11:57",
+    "default_target": 100,
+    "steps": []
+  },
+  {
+    "id": "zikr_ya_salam",
+    "category": "tasbeeh_preset",
+    "title": "Ya Salam",
+    "arabic": "يَا سَلَامُ",
+    "urdu": "اے سلامتی اور امن دینے والے۔",
+    "english": "O Source of Peace and Safety.",
+    "reference": "Surah Al-Hashr 59:23",
+    "default_target": 100,
+    "steps": []
   }
-
 ]

@@ -83,7 +83,6 @@
       }
     ]
   },
-  
   {
     "id": "name_fatima",
     "category": "girl",
@@ -335,6 +334,677 @@
         "detail": "Halal, sachai aur deeni shaur par mabni tarbiyat ki niyyat karein."
       }
     ]
+  },
+  {
+    "id": "name_ahmad",
+    "category": "boy",
+    "title": "Ahmad",
+    "arabic": "أَحْمَدُ",
+    "urdu": "سب سے زیادہ تعریف کرنے والا، نبی کریم ﷺ کا مبارک نام۔",
+    "english": "Most praiseworthy, one who praises Allah abundantly.",
+    "reference": "Surah As-Saff 61:6",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_muhammad",
+    "category": "boy",
+    "title": "Muhammad",
+    "arabic": "مُحَمَّدٌ",
+    "urdu": "بہت تعریف کیا گیا، نبی کریم ﷺ کا نام۔",
+    "english": "The Praised One, the name of the Prophet ﷺ.",
+    "reference": "Surah Al-Imran 3:144",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Fazeelat Aur Makna Samjhein",
+        "detail": "Is naam ki be-misal fazeelat aur 'hamd' se jude is ke makna par ghaur karein."
+      },
+      {
+        "step_no": 2,
+        "title": "Barkat Aur Muhabbat Ke Sath",
+        "detail": "Nabi Kareem (S.A.W) ki muhabbat aur adab ke sath is naam ko shortlist mein rakhein."
+      },
+      {
+        "step_no": 3,
+        "title": "Sunnat Aur Akhlaq Ki Tarbiyat",
+        "detail": "Bachay ki tarbiyat sachai, amanatdari aur husn-e-akhlaq par karne ka irada karein."
+      }
+    ]
+  },
+  {
+    "id": "name_ibrahim",
+    "category": "boy",
+    "title": "Ibrahim",
+    "arabic": "إِبْرَاهِيمُ",
+    "urdu": "باپوں کا باپ، خلیل اللہ کا نام۔",
+    "english": "Father of many, the name of Prophet Ibrahim (A.S).",
+    "reference": "Surah Al-Baqarah 2:124",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_ismail",
+    "category": "boy",
+    "title": "Ismail",
+    "arabic": "إِسْمَاعِيلُ",
+    "urdu": "اللہ نے سنا، نبی اسماعیل (ع) کا نام۔",
+    "english": "Allah has heard, the name of Prophet Ismail (A.S).",
+    "reference": "Surah Maryam 19:54",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_musa",
+    "category": "boy",
+    "title": "Musa",
+    "arabic": "مُوسَى",
+    "urdu": "پانی سے نکالا گیا، کلیم اللہ کا نام۔",
+    "english": "Drawn out of water, the name of Prophet Musa (A.S).",
+    "reference": "Surah Al-Qasas 28:7",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_isa",
+    "category": "boy",
+    "title": "Isa",
+    "arabic": "عِيسَى",
+    "urdu": "نبی عیسیٰ (ع) کا نام، اللہ کے کلمہ۔",
+    "english": "The name of Prophet Isa (A.S), the Word of Allah.",
+    "reference": "Surah Al-Imran 3:45",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_yusuf",
+    "category": "boy",
+    "title": "Yusuf",
+    "arabic": "يُوسُفُ",
+    "urdu": "حسن و جمال والا، نبی یوسف (ع) کا نام۔",
+    "english": "Handsome, the name of Prophet Yusuf (A.S).",
+    "reference": "Surah Yusuf 12:4",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_ayyub",
+    "category": "boy",
+    "title": "Ayyub",
+    "arabic": "أَيُّوبُ",
+    "urdu": "صبر کرنے والا، نبی ایوب (ع) کا نام۔",
+    "english": "Patient, the name of Prophet Ayyub (A.S).",
+    "reference": "Surah Al-Anbiya 21:83",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_dawud",
+    "category": "boy",
+    "title": "Dawud",
+    "arabic": "دَاوُودُ",
+    "urdu": "محبوب، نبی داؤد (ع) کا نام۔",
+    "english": "Beloved, the name of Prophet Dawud (A.S).",
+    "reference": "Surah Al-Baqarah 2:251",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_sulaiman",
+    "category": "boy",
+    "title": "Sulaiman",
+    "arabic": "سُلَيْمَانُ",
+    "urdu": "امن و سلامتی والا، نبی سلیمان (ع) کا نام۔",
+    "english": "Man of peace, the name of Prophet Sulaiman (A.S).",
+    "reference": "Surah An-Naml 27:15",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_zakariya",
+    "category": "boy",
+    "title": "Zakariya",
+    "arabic": "زَكَرِيَّا",
+    "urdu": "اللہ کا ذکر کرنے والا، نبی زکریا (ع) کا نام۔",
+    "english": "One who remembers Allah, the name of Prophet Zakariya (A.S).",
+    "reference": "Surah Maryam 19:2",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_yahya",
+    "category": "boy",
+    "title": "Yahya",
+    "arabic": "يَحْيَى",
+    "urdu": "زندہ رہنے والا، نبی یحییٰ (ع) کا نام۔",
+    "english": "He will live, the name of Prophet Yahya (A.S).",
+    "reference": "Surah Maryam 19:7",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_idris",
+    "category": "boy",
+    "title": "Idris",
+    "arabic": "إِدْرِيسُ",
+    "urdu": "بہت پڑھنے والا، نبی ادریس (ع) کا نام۔",
+    "english": "Studious, the name of Prophet Idris (A.S).",
+    "reference": "Surah Maryam 19:56",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_ismail_siddiq",
+    "category": "boy",
+    "title": "Siddiq",
+    "arabic": "صِدِّيقٌ",
+    "urdu": "بہت سچا، ہمیشہ سچ بولنے والا۔",
+    "english": "Truthful, ever truthful.",
+    "reference": "Title of Abu Bakr (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_farooq",
+    "category": "boy",
+    "title": "Farooq",
+    "arabic": "فَارُوقٌ",
+    "urdu": "حق و باطل میں فرق کرنے والا۔",
+    "english": "One who distinguishes truth from falsehood.",
+    "reference": "Title of Umar (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_hamza",
+    "category": "boy",
+    "title": "Hamza",
+    "arabic": "حَمْزَةُ",
+    "urdu": "شیر، بہادر، نبی ﷺ کے چچا کا نام۔",
+    "english": "Lion, brave, name of the Prophet's uncle.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Makna Aur Hawala Parhein",
+        "detail": "Naam ki asl zuban, makna aur tarikh-e-islami hawala dekhein."
+      },
+      {
+        "step_no": 2,
+        "title": "Muqabla Karein",
+        "detail": "Doosre pasandeeda boy names ke sath muqabla kar ke final choice banayein."
+      },
+      {
+        "step_no": 3,
+        "title": "Himmat Aur Sachaai",
+        "detail": "Haq aur insaf par mazboot rehne ki khoobi ko is naam ke sath jor kar samjhein."
+      }
+    ]
+  },
+  {
+    "id": "name_bilal",
+    "category": "boy",
+    "title": "Bilal",
+    "arabic": "بِلاَلٌ",
+    "urdu": "تازگی، نمی، پہلے مؤذن کا نام۔",
+    "english": "Freshness, moisture, name of the first Mu'adhin.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_khalid",
+    "category": "boy",
+    "title": "Khalid",
+    "arabic": "خَالِدٌ",
+    "urdu": "ہمیشہ رہنے والا، دائمی۔",
+    "english": "Everlasting, eternal.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_umar",
+    "category": "boy",
+    "title": "Umar",
+    "arabic": "عُمَرُ",
+    "urdu": "آباد کرنے والا، زندگی بخشنے والا۔",
+    "english": "Flourishing, one who gives life.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Makna Aur Hawala Dekhein",
+        "detail": "Naam ka makna aur Sahabi-e-Rasool Hazrat Umar Farooq (R.A) ka hawala dekhein."
+      },
+      {
+        "step_no": 2,
+        "title": "Family Ke Sath Share Karein",
+        "detail": "Khandan ke sath mashwara aur shortlist share karne ke liye save karein."
+      },
+      {
+        "step_no": 3,
+        "title": "Adl Aur Haq Goi",
+        "detail": "Insaf, haq goi aur zimmedari ki khoobiyon ko is naam ke sath yaad rakhein."
+      }
+    ]
+  },
+  {
+    "id": "name_uthman",
+    "category": "boy",
+    "title": "Uthman",
+    "arabic": "عُثْمَانُ",
+    "urdu": "سپورٹ کرنے والا، مخلص ساتھی۔",
+    "english": "One who supports, loyal companion.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_abdullah",
+    "category": "boy",
+    "title": "Abdullah",
+    "arabic": "عَبْدُ اللَّهِ",
+    "urdu": "اللہ کا بندہ، اللہ کی عبادت کرنے والا۔",
+    "english": "Servant of Allah, worshipper of Allah.",
+    "reference": "Quranic Compound Name",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_abdurrahman",
+    "category": "boy",
+    "title": "Abdur Rahman",
+    "arabic": "عَبْدُ الرَّحْمَٰنِ",
+    "urdu": "رحمٰن کا بندہ، اللہ کے رحم و کرم کا بندہ۔",
+    "english": "Servant of the Most Merciful.",
+    "reference": "Quranic Compound Name",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_zayd",
+    "category": "boy",
+    "title": "Zayd",
+    "arabic": "زَيْدٌ",
+    "urdu": "اضافہ، ترقی، کامیابی۔",
+    "english": "Increase, growth, success.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_saad",
+    "category": "boy",
+    "title": "Saad",
+    "arabic": "سَعْدٌ",
+    "urdu": "خوش بختی، خوش قسمت، کامیاب۔",
+    "english": "Good fortune, happiness, fortunate.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "male",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_fatima",
+    "category": "girl",
+    "title": "Fatima",
+    "arabic": "فَاطِمَةُ",
+    "urdu": "دودھ چھڑانے والی، پاکیزگی، نبی ﷺ کی بیٹی کا نام۔",
+    "english": "One who weans, pure, name of the Prophet's daughter.",
+    "reference": "Daughter of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Naam Aur Makna Dekhein",
+        "detail": "Arabic imla, talaffuz aur urdu/english makna check karein."
+      },
+      {
+        "step_no": 2,
+        "title": "Pasandeeda List Mein Mehfooz Karein",
+        "detail": "Aapke pasandida naamon ki list mein save karne ke liye bookmark karein."
+      },
+      {
+        "step_no": 3,
+        "title": "Haya Aur Sabr Ki Riwayat",
+        "detail": "Hazrat Fatima Zahra (R.A) ki sadgi, sabr aur akhlaqi waqar ko yaad rakhte hue achhi tarbiyat ki niyyat karein."
+      }
+    ]
+  },
+  {
+    "id": "name_aisha",
+    "category": "girl",
+    "title": "Aisha",
+    "arabic": "عَائِشَةُ",
+    "urdu": "زندہ، خوش حال، نبی ﷺ کی زوجہ کا نام۔",
+    "english": "Alive, prosperous, name of the Prophet's wife.",
+    "reference": "Wife of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_khadija",
+    "category": "girl",
+    "title": "Khadija",
+    "arabic": "خَدِيجَةُ",
+    "urdu": "پہلے پیدا ہونے والی، نبی ﷺ کی زوجہ کا نام۔",
+    "english": "Born early, name of the Prophet's wife.",
+    "reference": "Wife of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_maryam",
+    "category": "girl",
+    "title": "Maryam",
+    "arabic": "مَرْيَمُ",
+    "urdu": "پاکیزہ، بے عیب، مریم (ع) کا نام۔",
+    "english": "Pure, chaste, name of Maryam (A.S).",
+    "reference": "Surah Maryam 19:16",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Qurani Hawala Aur Makna",
+        "detail": "Quran mein is naam ki azmat aur paaki ke zikr ko samjhein."
+      },
+      {
+        "step_no": 2,
+        "title": "Shortlist Mein Shamil Karein",
+        "detail": "Apni pasandida girl names ki list mein is naam ko mehfooz karein."
+      },
+      {
+        "step_no": 3,
+        "title": "Ibadat Aur Wara",
+        "detail": "Taqwa, khamoshi aur Allah se talluq ki khoobi ko is naam ke sath jor kar dekhein."
+      }
+    ]
+  },
+  {
+    "id": "name_asia",
+    "category": "girl",
+    "title": "Asia",
+    "arabic": "آسِيَةُ",
+    "urdu": "تسلی دینے والی، فرعون کی بیوی کا نام۔",
+    "english": "One who comforts, name of Pharaoh's wife.",
+    "reference": "Quranic Figure",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_amina",
+    "category": "girl",
+    "title": "Amina",
+    "arabic": "آمِنَةُ",
+    "urdu": "امن والی، محفوظ، نبی ﷺ کی والدہ کا نام۔",
+    "english": "Safe, secure, name of the Prophet's mother.",
+    "reference": "Mother of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_hafsa",
+    "category": "girl",
+    "title": "Hafsa",
+    "arabic": "حَفْصَةُ",
+    "urdu": "شیرنی، نبی ﷺ کی زوجہ کا نام۔",
+    "english": "Lioness, name of the Prophet's wife.",
+    "reference": "Wife of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_zainab",
+    "category": "girl",
+    "title": "Zainab",
+    "arabic": "زَيْنَبُ",
+    "urdu": "خوبصورت درخت، نبی ﷺ کی بیٹی کا نام۔",
+    "english": "Beautiful tree, name of the Prophet's daughter.",
+    "reference": "Daughter of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": [
+      {
+        "step_no": 1,
+        "title": "Makna Aur Talaffuz",
+        "detail": "Naam ka durust talaffuz aur khoobsurat makna check karein."
+      },
+      {
+        "step_no": 2,
+        "title": "Muqabla Karein",
+        "detail": "Doosre pasandeeda naamon ke sath rakh kar aawaz aur andaaz par ghaur karein."
+      },
+      {
+        "step_no": 3,
+        "title": "Sakhawat Aur Waqar",
+        "detail": "Ehl-e-bait aur sahabiyat ke akhlaq o sakhawat ko yaad rakhte hue naik niyyat karein."
+      }
+    ]
+  },
+  {
+    "id": "name_ruqayya",
+    "category": "girl",
+    "title": "Ruqayya",
+    "arabic": "رُقَيَّةُ",
+    "urdu": "بلند مرتبہ، نبی ﷺ کی بیٹی کا نام۔",
+    "english": "High in rank, name of the Prophet's daughter.",
+    "reference": "Daughter of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_umkulthum",
+    "category": "girl",
+    "title": "Umm Kulthum",
+    "arabic": "أُمُّ كُلْثُومٍ",
+    "urdu": "کثرت والی ماں، نبی ﷺ کی بیٹی کا نام۔",
+    "english": "Mother of abundance, name of the Prophet's daughter.",
+    "reference": "Daughter of the Prophet ﷺ",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_sumayya",
+    "category": "girl",
+    "title": "Sumayya",
+    "arabic": "سُمَيَّةُ",
+    "urdu": "چھوٹی بلند مرتبہ، پہلی شہید خاتون۔",
+    "english": "Small and elevated, the first female martyr.",
+    "reference": "Companion of the Prophet (R.A)",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_asya",
+    "category": "girl",
+    "title": "Asya",
+    "arabic": "آسِيَا",
+    "urdu": "راحت، تسلی، ایمان والی خاتون۔",
+    "english": "Comfort, consolation, a woman of faith.",
+    "reference": "Quranic Figure",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_layla",
+    "category": "girl",
+    "title": "Layla",
+    "arabic": "لَيْلَى",
+    "urdu": "رات، شب، گہری سیاہ رات۔",
+    "english": "Night, dark night.",
+    "reference": "Arabic Classic",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_shamsa",
+    "category": "girl",
+    "title": "Shamsa",
+    "arabic": "شَمْسَةُ",
+    "urdu": "سورج، روشنی، چمک۔",
+    "english": "Sun, light, brightness.",
+    "reference": "Arabic Classic",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_qamar",
+    "category": "girl",
+    "title": "Qamar",
+    "arabic": "قَمَرٌ",
+    "urdu": "چاند، روشن چاند۔",
+    "english": "Moon, luminous moon.",
+    "reference": "Arabic Classic",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_najma",
+    "category": "girl",
+    "title": "Najma",
+    "arabic": "نَجْمَةُ",
+    "urdu": "ستارہ، چمکتا ستارہ۔",
+    "english": "Star, shining star.",
+    "reference": "Arabic Classic",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_zahra",
+    "category": "girl",
+    "title": "Zahra",
+    "arabic": "زَهْرَةُ",
+    "urdu": "پھول، چمکتا ہوا، روشن۔",
+    "english": "Flower, radiant, luminous.",
+    "reference": "Title of Fatima (R.A)",
+    "gender": "female",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_huda",
+    "category": "girl",
+    "title": "Huda",
+    "arabic": "هُدًى",
+    "urdu": "ہدایت، راہنمائی، صحیح راستہ۔",
+    "english": "Guidance, right path.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_imān",
+    "category": "unisex",
+    "title": "Iman",
+    "arabic": "إِيمَانٌ",
+    "urdu": "ایمان، یقین، عقیدہ۔",
+    "english": "Faith, belief, conviction.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_sabr",
+    "category": "unisex",
+    "title": "Sabr",
+    "arabic": "صَبْرٌ",
+    "urdu": "صبر، استقامت، تحمل۔",
+    "english": "Patience, perseverance, endurance.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_shukr",
+    "category": "unisex",
+    "title": "Shukr",
+    "arabic": "شُكْرٌ",
+    "urdu": "شکر، قدردانی، احسان کی قدر۔",
+    "english": "Gratitude, thankfulness.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_rahma",
+    "category": "unisex",
+    "title": "Rahma",
+    "arabic": "رَحْمَةٌ",
+    "urdu": "رحمت، مہربانی، شفقت۔",
+    "english": "Mercy, compassion, kindness.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_baraka",
+    "category": "unisex",
+    "title": "Baraka",
+    "arabic": "بَرَكَةٌ",
+    "urdu": "برکت، خیر، افزائش۔",
+    "english": "Blessing, abundance, increase.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
+  },
+  {
+    "id": "name_aman",
+    "category": "unisex",
+    "title": "Aman",
+    "arabic": "أَمَانٌ",
+    "urdu": "امن، سلامتی، تحفظ۔",
+    "english": "Peace, safety, security.",
+    "reference": "Quranic Concept",
+    "gender": "unisex",
+    "origin": "Arabic",
+    "steps": []
   }
-
 ]
