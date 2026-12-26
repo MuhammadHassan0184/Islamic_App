@@ -1,7 +1,11 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:islam786/app_shell/sand_box/test_shell_global.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:zi_core/zi_core_io.dart';
 
 import '../app_shell_io.dart';
@@ -23,6 +27,7 @@ class MenuModel {
   final MenuGroup group;
   // final MenuState state;
   final ZiTapAction action;
+  final Future<void> Function(BuildContext context)? customAction;
 
   const MenuModel({
     required this.prefix,
@@ -30,6 +35,7 @@ class MenuModel {
     required this.group,
     // this.state = MenuState.enabled,
     required this.action,
+    this.customAction,
   });
 }
 
@@ -62,7 +68,6 @@ final List<MenuModel> menuList = [
   //     page: ResetPasswordView(),
   //   ),
   // ),
-
   MenuModel(
     prefix: Icons.contact_support_outlined,
     label: 'Contact Us',
@@ -133,20 +138,16 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url:
-          "https://play.google.com/store/apps/developer?id=MHassan",
+      url: "https://play.google.com/store/apps/developer?id=MHassan",
     ),
   ),
-  // Share App
-  // MenuModel(
-  //   prefix: Icons.share_outlined,
-  //   label: 'Share App',
-  //   group: MenuGroup.appShell,
-  //   action: ZiTapAction(
-  //     type: ZiTapActionType.openPage,
-  //     page: TermsConditionsPage(),
-  //   ),
-  // ),
+  MenuModel(
+    prefix: Icons.share_outlined,
+    label: 'Share App',
+    group: MenuGroup.appShell,
+    action: ZiTapAction(type: ZiTapActionType.custom),
+    customAction: _shareApp,
+  ),
   // Disclaimer
   // MenuModel(
   //   prefix: Icons.cast_outlined,
@@ -172,12 +173,9 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url:
-          'https://play.google.com/store/apps/developer?id=MHassan',
+      url: 'https://play.google.com/store/apps/developer?id=MHassan',
     ),
   ),
-
-  
 
   // Logout
 
@@ -222,42 +220,82 @@ Widget buildGroupedMenu(
   BuildContext context, {
   List<MenuGroup>? groups,
   bool showGroupTitle = true,
+  Set<MenuGroup> hiddenGroupTitles = const {},
 }) {
   final effectiveGroups = groups ?? MenuGroup.values;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
-    children:
-        effectiveGroups.map((group) {
-          final items =
-              menuList
-                  // .where((e) => e.group == group && e.state != MenuState.hidden)
-                  .where((e) => e.group == group)
-                  .toList();
-          if (items.isEmpty) return const SizedBox.shrink();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (showGroupTitle)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12, left: 12, bottom: 4),
-                  child: Text(
-                    group.name.toUpperCase(),
-                    style: ZiTypoStyles.caption,
-                  ),
-                ),
-              ...items.map((item) {
-                return ZiMenuTile1(
-                  icon: item.prefix,
-                  iconPrefixColor:
-                      item.label == "Logout" ? Colors.red : Colors.grey,
-                  label: item.label,
-                  action: item.action,
-                  // enabled: item.state == MenuState.enabled,
-                  // action:  item.state == MenuState.enabled ? item.action : null,
-                );
-              }),
-            ],
-          );
-        }).toList(),
+    children: effectiveGroups.map((group) {
+      final items = menuList
+          // .where((e) => e.group == group && e.state != MenuState.hidden)
+          .where((e) => e.group == group)
+          .toList();
+      if (items.isEmpty) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showGroupTitle && !hiddenGroupTitles.contains(group))
+            Padding(
+              padding: const EdgeInsets.only(top: 12, left: 12, bottom: 4),
+              child: Text(
+                group.name.toUpperCase(),
+                style: ZiTypoStyles.caption,
+              ),
+            ),
+          ...items.map((item) {
+            return ZiMenuTile1(
+              icon: item.prefix,
+              iconPrefixColor: item.label == "Logout"
+                  ? Colors.red
+                  : Colors.grey,
+              label: item.label,
+              action: item.customAction == null
+                  ? item.action
+                  : ZiTapAction(
+                      type: ZiTapActionType.custom,
+                      onTap: () => unawaited(item.customAction!(context)),
+                    ),
+              // enabled: item.state == MenuState.enabled,
+              // action:  item.state == MenuState.enabled ? item.action : null,
+            );
+          }),
+        ],
+      );
+    }).toList(),
+  );
+}
+
+Future<void> _shareApp(BuildContext context) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  try {
+    final result = await SharePlus.instance.share(
+      ShareParams(
+        title: 'Islam101',
+        text:
+            'Explore Islam101 for prayer times and Islamic resources: '
+            'https://play.google.com/store/apps/details?id=com.dev99.islam101',
+      ),
+    );
+    if (result.status == ShareResultStatus.unavailable &&
+        messenger != null &&
+        messenger.mounted) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Sharing is not available on this device.'),
+        ),
+      );
+    }
+  } on PlatformException catch (error) {
+    _showShareError(messenger, error);
+  } on MissingPluginException catch (error) {
+    _showShareError(messenger, error);
+  }
+}
+
+void _showShareError(ScaffoldMessengerState? messenger, Object error) {
+  debugPrint('Unable to share the app: $error');
+  if (messenger == null || !messenger.mounted) return;
+  messenger.showSnackBar(
+    const SnackBar(content: Text('Unable to open the share menu.')),
   );
 }

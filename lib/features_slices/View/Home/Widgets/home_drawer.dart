@@ -58,7 +58,16 @@ class HomeDrawer extends StatelessWidget {
                   horizontal: context.widthPct(0.025),
                   vertical: 2,
                 ),
-                children: [buildGroupedMenu(context, showGroupTitle: true)],
+                children: [
+                  buildGroupedMenu(
+                    context,
+                    showGroupTitle: true,
+                    hiddenGroupTitles: const {
+                      MenuGroup.appShell,
+                      MenuGroup.support,
+                    },
+                  ),
+                ],
               ),
             ),
             Padding(
