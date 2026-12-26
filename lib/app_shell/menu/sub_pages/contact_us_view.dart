@@ -14,7 +14,7 @@ class ContactUsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ZiScaffoldB(
       backgroundColor: ZiColors.background,
-      appBar: ZiAppBarB(title: 'Contact Us'),
+      appBar: ZiAppBarB(title: 'Contact Us', centerTitle: true,),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

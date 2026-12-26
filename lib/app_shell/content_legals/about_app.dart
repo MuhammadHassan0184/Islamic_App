@@ -32,7 +32,7 @@ class AboutPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ZiScaffoldB(
       backgroundColor: ZiColors.background,
-      appBar: ZiAppBarB(title: 'About App'),
+      appBar: ZiAppBarB(title: 'About App', centerTitle: true,),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

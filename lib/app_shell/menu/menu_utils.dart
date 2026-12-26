@@ -68,12 +68,7 @@ final List<MenuModel> menuList = [
   //     page: ResetPasswordView(),
   //   ),
   // ),
-  MenuModel(
-    prefix: Icons.contact_support_outlined,
-    label: 'Contact Us',
-    group: MenuGroup.support,
-    action: ZiTapAction(type: ZiTapActionType.openPage, page: ContactUsView()),
-  ),
+
   // // Report a Bug
   // MenuModel(
   //   prefix: Icons.bug_report_outlined,
@@ -103,14 +98,6 @@ final List<MenuModel> menuList = [
   //   action: ZiTapAction(type: ZiTapActionType.openPage, page: TestShellView()),
   // ),
 
-  // --------------App Shell--------------//
-  // About App
-  MenuModel(
-    prefix: Icons.info_outlined,
-    label: 'About App',
-    group: MenuGroup.appShell,
-    action: ZiTapAction(type: ZiTapActionType.openPage, page: AboutPageView()),
-  ),
   // Privacy Policy
   MenuModel(
     prefix: Icons.privacy_tip_outlined,
@@ -130,6 +117,21 @@ final List<MenuModel> menuList = [
       type: ZiTapActionType.openPage,
       page: TermsConditionsPageView(),
     ),
+  ),
+  MenuModel(
+    prefix: Icons.contact_support_outlined,
+    label: 'Contact Us',
+    group: MenuGroup.support,
+    action: ZiTapAction(type: ZiTapActionType.openPage, page: ContactUsView()),
+  ),
+
+  // --------------App Shell--------------//
+  // About App
+  MenuModel(
+    prefix: Icons.info_outlined,
+    label: 'About App',
+    group: MenuGroup.appShell,
+    action: ZiTapAction(type: ZiTapActionType.openPage, page: AboutPageView()),
   ),
   // Rate App
   MenuModel(
