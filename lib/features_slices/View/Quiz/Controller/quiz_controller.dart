@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../Data/Models/quiz_model.dart';
 import '../../../../Data/Repositories/quiz_repository.dart';
 
@@ -8,9 +9,15 @@ class QuizController extends GetxController {
 
   QuizController(this.repository);
 
+  static const int _questionsPerRound = 10;
+  static const String _rotationKeyPrefix = 'quiz_used_question_ids_v1_';
+
   final RxList<QuizModel> allQuizzes = <QuizModel>[].obs;
+  final RxList<QuizModel> _sessionQuestions = <QuizModel>[].obs;
   final RxList<String> categories = <String>['All'].obs;
   final RxString selectedCategory = 'All'.obs;
+  final Map<String, Set<String>> _usedQuestionIdsByCategory = {};
+  SharedPreferences? _preferences;
 
   final RxInt currentIndex = 0.obs;
   final Rx<int?> selectedOptionIndex = Rx<int?>(null);
@@ -29,15 +36,7 @@ class QuizController extends GetxController {
   }
 
   List<QuizModel> get filteredQuizzes {
-    if (selectedCategory.value == 'All') {
-      return allQuizzes;
-    }
-    return allQuizzes
-        .where(
-          (q) =>
-              q.category.toLowerCase() == selectedCategory.value.toLowerCase(),
-        )
-        .toList();
+    return _sessionQuestions;
   }
 
   QuizModel? get currentQuestion {
@@ -59,6 +58,7 @@ class QuizController extends GetxController {
     try {
       final list = await repository.getQuizList();
       allQuizzes.assignAll(list);
+      _preferences = await SharedPreferences.getInstance();
 
       // Extract unique categories
       final catSet = <String>{'All'};
@@ -67,7 +67,9 @@ class QuizController extends GetxController {
           catSet.add(q.category);
         }
       }
-      categories.assignAll(catSet.toList());
+      final sortedCategories = catSet.toList()..sort();
+      sortedCategories.remove('All');
+      categories.assignAll(['All', ...sortedCategories]);
 
       // If category was passed as argument via Get.toNamed
       final dynamic args = Get.arguments;
@@ -80,20 +82,92 @@ class QuizController extends GetxController {
         selectedCategory.value = args;
       }
 
-      resetQuizState();
+      await _startNewRound();
     } catch (e, stack) {
       debugPrint('Error loading quiz: $e');
       debugPrintStack(stackTrace: stack);
-      errorMessage.value = 'Failed to load Islamic Quiz data. Please try again.';
+      errorMessage.value =
+          'Failed to load Islamic Quiz data. Please try again.';
     } finally {
       isLoading.value = false;
     }
   }
 
-  void selectCategory(String cat) {
-    if (selectedCategory.value == cat) return;
+  Future<void> selectCategory(String cat) async {
+    if (isLoading.value || selectedCategory.value == cat) return;
     selectedCategory.value = cat;
-    resetQuizState();
+    await _startNewRound();
+  }
+
+  Future<void> _startNewRound() async {
+    final preferences = _preferences;
+    if (preferences == null) {
+      errorMessage.value = 'Quiz preferences are not ready. Please try again.';
+      return;
+    }
+
+    isLoading.value = true;
+    errorMessage.value = '';
+    try {
+      final category = selectedCategory.value;
+      final pool = category == 'All'
+          ? allQuizzes.toList()
+          : allQuizzes
+                .where(
+                  (question) =>
+                      question.category.toLowerCase() == category.toLowerCase(),
+                )
+                .toList();
+
+      if (pool.isEmpty) {
+        _sessionQuestions.clear();
+        resetQuizState();
+        return;
+      }
+
+      final categoryKey = category.toLowerCase();
+      final storageKey = '$_rotationKeyPrefix$categoryKey';
+      final validIds = pool.map((question) => question.id).toSet();
+      final usedIds =
+          (_usedQuestionIdsByCategory[categoryKey] ??
+                (preferences.getStringList(storageKey) ?? <String>[]).toSet())
+            ..retainAll(validIds);
+
+      var unusedQuestions = pool
+          .where((question) => !usedIds.contains(question.id))
+          .toList();
+      if (unusedQuestions.isEmpty) {
+        usedIds.clear();
+        unusedQuestions = pool;
+      }
+
+      unusedQuestions.shuffle();
+      final nextQuestions = unusedQuestions
+          .take(_questionsPerRound)
+          .toList(growable: false);
+      final nextUsedIds = {
+        ...usedIds,
+        ...nextQuestions.map((question) => question.id),
+      };
+      final saved = await preferences.setStringList(
+        storageKey,
+        nextUsedIds.toList()..sort(),
+      );
+      if (!saved) {
+        throw StateError('Could not save quiz question rotation.');
+      }
+
+      _usedQuestionIdsByCategory[categoryKey] = nextUsedIds;
+      _sessionQuestions.assignAll(nextQuestions);
+      resetQuizState();
+    } catch (error, stackTrace) {
+      debugPrint('Unable to prepare the next quiz round: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      errorMessage.value =
+          'Unable to start a new quiz round. Please try again.';
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   void resetQuizState() {
@@ -144,8 +218,9 @@ class QuizController extends GetxController {
     }
   }
 
-  void restartQuiz() {
-    resetQuizState();
+  Future<void> restartQuiz() async {
+    if (isLoading.value) return;
+    await _startNewRound();
   }
 
   void jumpToQuestion(int index) {

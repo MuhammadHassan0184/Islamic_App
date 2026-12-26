@@ -118,6 +118,7 @@ class QuizResultDialog extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
+                      Get.back();
                       controller.restartQuiz();
                     },
                     child: Text(

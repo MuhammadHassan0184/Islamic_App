@@ -257,7 +257,9 @@ class QuizScreen extends GetView<QuizController> {
             return ChoiceChip(
               label: Text(label),
               selected: isSelected,
-              onSelected: (_) => controller.selectCategory(cat),
+              onSelected: controller.isLoading.value
+                  ? null
+                  : (_) => controller.selectCategory(cat),
               selectedColor: AppColors.primaryGreen,
               backgroundColor: AppColors.white,
               labelStyle: TextStyle(
