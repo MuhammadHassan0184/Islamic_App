@@ -20,34 +20,39 @@ class HomeHeader extends StatelessWidget {
         child: SizedBox(
           key: ValueKey(controller.isSearchOpen.value),
           height: context.heightPct(0.055),
-          child: Row(
-            children: [
-              _HeaderIconButton(
-                icon: Icons.menu_rounded,
-                onTap: controller.openDrawer,
-              ),
-              SizedBox(width: context.widthPct(0.025)),
-              if (controller.isSearchOpen.value)
-                Expanded(child: _searchField(context))
-              else ...[
-                const Spacer(),
-                Text(
-                  'Islam101',
-                  style: TextStyle(
-                    color: AppColors.darkGreen,
-                    fontSize: context.scaledFont(19),
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.4,
-                  ),
+          child: controller.isSearchOpen.value
+              ? Row(
+                  children: [
+                    _HeaderIconButton(
+                      icon: Icons.menu_rounded,
+                      onTap: controller.openDrawer,
+                    ),
+                    SizedBox(width: context.widthPct(0.025)),
+                    Expanded(child: _searchField(context)),
+                  ],
+                )
+              : Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Text(
+                      'Islam101',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.darkGreen,
+                        fontSize: context.scaledFont(19),
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: _HeaderIconButton(
+                        icon: Icons.menu_rounded,
+                        onTap: controller.openDrawer,
+                      ),
+                    ),
+                  ],
                 ),
-                const Spacer(),
-                // _HeaderIconButton(
-                //   icon: Icons.search_rounded,
-                //   onTap: controller.openSearch,
-                // ),
-              ],
-            ],
-          ),
         ),
       ),
     );
@@ -124,4 +129,4 @@ class _HeaderIconButton extends StatelessWidget {
       ),
     );
   }
-} 
+}
