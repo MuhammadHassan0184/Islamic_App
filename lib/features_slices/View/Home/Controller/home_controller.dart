@@ -72,6 +72,11 @@ class HomeController extends GetxController {
   }
 
   void openFeature(String feature) {
+    if (feature == 'Wazaif') {
+      Get.toNamed(AppRoutes.libraryCollection, arguments: 'Wazaif');
+      return;
+    }
+
     final route = switch (feature) {
       'Dua' => AppRoutes.duas,
       'Azkar' => AppRoutes.azkar,

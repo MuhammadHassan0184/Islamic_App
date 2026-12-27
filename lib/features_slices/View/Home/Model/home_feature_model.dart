@@ -65,5 +65,6 @@ class HomeFeatureModel {
       title: 'Islamic Library',
       image: 'assets/IslamicLibrary_card.png',
     ),
+    HomeFeatureModel(title: 'Wazaif', image: 'assets/Wazaif_ Card.png'),
   ];
 }
