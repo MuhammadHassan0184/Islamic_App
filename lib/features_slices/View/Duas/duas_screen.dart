@@ -16,18 +16,30 @@ class DuaScreen extends GetView<DuaController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Column(
+      body: Stack(
+        fit: StackFit.expand,
         children: [
-          DuaHeader(controller: controller),
+          Image.asset(
+            'assets/Home_bg_image.png',
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+            errorBuilder: (context, error, stackTrace) {
+              return const ColoredBox(color: AppColors.background);
+            },
+          ),
+          Column(
+            children: [
+              DuaHeader(controller: controller),
+              Expanded(
+                child: Obx(() {
+                  if (controller.selectedTab.value == 0) {
+                    return _buildCategories(context);
+                  }
 
-          Expanded(
-            child: Obx(() {
-              if (controller.selectedTab.value == 0) {
-                return _buildCategories(context);
-              }
-
-              return _buildFavorites(context);
-            }),
+                  return _buildFavorites(context);
+                }),
+              ),
+            ],
           ),
         ],
       ),

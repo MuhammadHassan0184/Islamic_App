@@ -67,97 +67,110 @@ class LibraryCollectionScreen extends GetView<LibraryController> {
       );
     }
 
+    final content = Column(
+      children: [
+        LibraryPageHeader(
+          title: collection.title,
+          subtitle: collection.description,
+        ),
+        Padding(
+          padding: context.responsivePadding(horizontal: 0.04, vertical: 0.014),
+          child: LibrarySearchField(
+            hintText: 'Search ${collection.title}',
+            onChanged: (value) => controller.itemSearchQuery.value = value,
+          ),
+        ),
+        Expanded(
+          child: Obx(() {
+            if (controller.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (controller.errorMessage.value.isNotEmpty) {
+              return Center(
+                child: Padding(
+                  padding: context.responsiveAll(0.06),
+                  child: Text(
+                    controller.errorMessage.value,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: context.scaledFont(14),
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            final items = controller.itemsFor(collection);
+            if (items.isEmpty) {
+              return Center(
+                child: Padding(
+                  padding: context.responsiveAll(0.06),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.search_off_rounded,
+                        size: 38,
+                        color: AppColors.primaryLight,
+                      ),
+                      SizedBox(height: context.heightPct(0.012)),
+                      Text(
+                        (controller.contents[collection.fileName] ?? []).isEmpty
+                            ? 'No entries are available yet.'
+                            : 'No entries match your search.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: context.scaledFont(14),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
+            return ListView.builder(
+              physics: const BouncingScrollPhysics(),
+              padding: context.responsivePadding(
+                horizontal: 0.035,
+                vertical: 0.008,
+              ),
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return LibraryContentCard(
+                  item: item,
+                  onTap: () =>
+                      Get.toNamed(AppRoutes.libraryDetail, arguments: item),
+                );
+              },
+            );
+          }),
+        ),
+      ],
+    );
+
     return ZiScaffoldB(
       showPagePadding: false,
       backgroundColor: AppColors.background,
-      body: Column(
-        children: [
-          LibraryPageHeader(
-            title: collection.title,
-            subtitle: collection.description,
-          ),
-          Padding(
-            padding: context.responsivePadding(
-              horizontal: 0.04,
-              vertical: 0.014,
-            ),
-            child: LibrarySearchField(
-              hintText: 'Search ${collection.title}',
-              onChanged: (value) => controller.itemSearchQuery.value = value,
-            ),
-          ),
-          Expanded(
-            child: Obx(() {
-              if (controller.isLoading.value) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (controller.errorMessage.value.isNotEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: context.responsiveAll(0.06),
-                    child: Text(
-                      controller.errorMessage.value,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: context.scaledFont(14),
-                      ),
-                    ),
-                  ),
-                );
-              }
-
-              final items = controller.itemsFor(collection);
-              if (items.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: context.responsiveAll(0.06),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.search_off_rounded,
-                          size: 38,
-                          color: AppColors.primaryLight,
-                        ),
-                        SizedBox(height: context.heightPct(0.012)),
-                        Text(
-                          (controller.contents[collection.fileName] ?? [])
-                                  .isEmpty
-                              ? 'No entries are available yet.'
-                              : 'No entries match your search.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: context.scaledFont(14),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }
-
-              return ListView.builder(
-                physics: const BouncingScrollPhysics(),
-                padding: context.responsivePadding(
-                  horizontal: 0.035,
-                  vertical: 0.008,
+      body: collection.fileName == 'wazaif.json'
+          ? Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  'assets/Home_bg_image.png',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const ColoredBox(color: AppColors.background);
+                  },
                 ),
-                itemCount: items.length,
-                itemBuilder: (context, index) {
-                  final item = items[index];
-                  return LibraryContentCard(
-                    item: item,
-                    onTap: () =>
-                        Get.toNamed(AppRoutes.libraryDetail, arguments: item),
-                  );
-                },
-              );
-            }),
-          ),
-        ],
-      ),
+                content,
+              ],
+            )
+          : content,
     );
   }
 
