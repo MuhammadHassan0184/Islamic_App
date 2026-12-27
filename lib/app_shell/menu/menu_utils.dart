@@ -140,7 +140,7 @@ final List<MenuModel> menuList = [
     group: MenuGroup.appShell,
     action: ZiTapAction(
       type: ZiTapActionType.openUrl,
-      url: "https://play.google.com/store/apps/developer?id=MHassan",
+      url: "https://play.google.com/store/apps/details?id=com.dev99.islam101",
     ),
   ),
   MenuModel(
